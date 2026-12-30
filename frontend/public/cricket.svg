@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 310">
+  <defs>
+    <radialGradient id="ball" cx=".32" cy=".23" r=".78">
+      <stop stop-color="#ff9180"/><stop offset=".22" stop-color="#f64436"/>
+      <stop offset=".62" stop-color="#b0101b"/><stop offset=".92" stop-color="#58091a"/><stop offset="1" stop-color="#86161f"/>
+    </radialGradient>
+    <path id="seam" d="M-18 -112 Q62 0 -18 112"/>
+    <clipPath id="edge"><circle r="110"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#c3c8ff" opacity=".32" transform="translate(420 155) rotate(-24)">
+    <ellipse rx="390" ry="123"/><ellipse rx="380" ry="132"/><ellipse rx="370" ry="141"/>
+    <circle r="164"/><circle r="183" stroke-dasharray="2 8"/>
+  </g>
+  <g transform="translate(420 155) rotate(34)" clip-path="url(#edge)">
+    <circle r="110" fill="url(#ball)"/>
+    <use href="#seam" fill="none" stroke="#590712" stroke-width="5"/>
+    <g fill="none" stroke="#ffe5ba" stroke-width="2.5" stroke-dasharray="5 3">
+      <use href="#seam" x="-13"/><use href="#seam" x="-8"/><use href="#seam" x="-3"/>
+      <use href="#seam" x="3"/><use href="#seam" x="8"/><use href="#seam" x="13"/>
+    </g>
+  </g>
+</svg>
+

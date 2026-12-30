@@ -1,0 +1,1192 @@
+[
+  {
+    "name": "Virat Kohli",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 741,
+    "balls": 479,
+    "innings": 15
+  },
+  {
+    "name": "Ruturaj Gaikwad",
+    "team": "Chennai Super Kings",
+    "runs": 583,
+    "balls": 413,
+    "innings": 14
+  },
+  {
+    "name": "Riyan Parag",
+    "team": "Rajasthan Royals",
+    "runs": 573,
+    "balls": 384,
+    "innings": 14
+  },
+  {
+    "name": "Travis Head",
+    "team": "Sunrisers Hyderabad",
+    "runs": 567,
+    "balls": 296,
+    "innings": 15
+  },
+  {
+    "name": "Sanju Samson",
+    "team": "Rajasthan Royals",
+    "runs": 531,
+    "balls": 346,
+    "innings": 15
+  },
+  {
+    "name": "B Sai Sudharsan",
+    "team": "Gujarat Titans",
+    "runs": 527,
+    "balls": 373,
+    "innings": 12
+  },
+  {
+    "name": "KL Rahul",
+    "team": "Lucknow Super Giants",
+    "runs": 520,
+    "balls": 382,
+    "innings": 14
+  },
+  {
+    "name": "Nicholas Pooran",
+    "team": "Lucknow Super Giants",
+    "runs": 499,
+    "balls": 280,
+    "innings": 14
+  },
+  {
+    "name": "Sunil Narine",
+    "team": "Kolkata Knight Riders",
+    "runs": 488,
+    "balls": 270,
+    "innings": 14
+  },
+  {
+    "name": "Abhishek Sharma",
+    "team": "Sunrisers Hyderabad",
+    "runs": 484,
+    "balls": 237,
+    "innings": 16
+  },
+  {
+    "name": "Heinrich Klaasen",
+    "team": "Sunrisers Hyderabad",
+    "runs": 479,
+    "balls": 280,
+    "innings": 15
+  },
+  {
+    "name": "Rishabh Pant",
+    "team": "Delhi Capitals",
+    "runs": 446,
+    "balls": 287,
+    "innings": 13
+  },
+  {
+    "name": "Faf du Plessis",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 438,
+    "balls": 271,
+    "innings": 15
+  },
+  {
+    "name": "Phil Salt",
+    "team": "Kolkata Knight Riders",
+    "runs": 435,
+    "balls": 239,
+    "innings": 12
+  },
+  {
+    "name": "Yashasvi Jaiswal",
+    "team": "Rajasthan Royals",
+    "runs": 435,
+    "balls": 279,
+    "innings": 15
+  },
+  {
+    "name": "Shubman Gill",
+    "team": "Gujarat Titans",
+    "runs": 426,
+    "balls": 289,
+    "innings": 12
+  },
+  {
+    "name": "Rohit Sharma",
+    "team": "Mumbai Indians",
+    "runs": 417,
+    "balls": 278,
+    "innings": 14
+  },
+  {
+    "name": "Tilak Varma",
+    "team": "Mumbai Indians",
+    "runs": 416,
+    "balls": 278,
+    "innings": 13
+  },
+  {
+    "name": "Shivam Dube",
+    "team": "Chennai Super Kings",
+    "runs": 396,
+    "balls": 244,
+    "innings": 14
+  },
+  {
+    "name": "Rajat Patidar",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 395,
+    "balls": 223,
+    "innings": 13
+  },
+  {
+    "name": "Marcus Stoinis",
+    "team": "Lucknow Super Giants",
+    "runs": 388,
+    "balls": 263,
+    "innings": 14
+  },
+  {
+    "name": "Tristan Stubbs",
+    "team": "Delhi Capitals",
+    "runs": 378,
+    "balls": 198,
+    "innings": 13
+  },
+  {
+    "name": "Venkatesh Iyer",
+    "team": "Kolkata Knight Riders",
+    "runs": 370,
+    "balls": 233,
+    "innings": 13
+  },
+  {
+    "name": "Jos Buttler",
+    "team": "Rajasthan Royals",
+    "runs": 359,
+    "balls": 255,
+    "innings": 11
+  },
+  {
+    "name": "Shashank Singh",
+    "team": "Punjab Kings",
+    "runs": 354,
+    "balls": 215,
+    "innings": 14
+  },
+  {
+    "name": "Shreyas Iyer",
+    "team": "Kolkata Knight Riders",
+    "runs": 351,
+    "balls": 239,
+    "innings": 14
+  },
+  {
+    "name": "Suryakumar Yadav",
+    "team": "Mumbai Indians",
+    "runs": 345,
+    "balls": 206,
+    "innings": 11
+  },
+  {
+    "name": "P Simran Singh",
+    "team": "Punjab Kings",
+    "runs": 334,
+    "balls": 213,
+    "innings": 14
+  },
+  {
+    "name": "Jake Fraser-McGurk",
+    "team": "Delhi Capitals",
+    "runs": 330,
+    "balls": 141,
+    "innings": 9
+  },
+  {
+    "name": "Abishek Porel",
+    "team": "Delhi Capitals",
+    "runs": 327,
+    "balls": 205,
+    "innings": 12
+  },
+  {
+    "name": "Dinesh Karthik",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 326,
+    "balls": 174,
+    "innings": 13
+  },
+  {
+    "name": "Ishan Kishan",
+    "team": "Mumbai Indians",
+    "runs": 320,
+    "balls": 215,
+    "innings": 14
+  },
+  {
+    "name": "DJ Mitchell",
+    "team": "Chennai Super Kings",
+    "runs": 318,
+    "balls": 223,
+    "innings": 13
+  },
+  {
+    "name": "Nithish Kumar Reddy",
+    "team": "Sunrisers Hyderabad",
+    "runs": 303,
+    "balls": 212,
+    "innings": 11
+  },
+  {
+    "name": "JM Bairstow",
+    "team": "Punjab Kings",
+    "runs": 298,
+    "balls": 195,
+    "innings": 11
+  },
+  {
+    "name": "SM Curran",
+    "team": "Punjab Kings",
+    "runs": 270,
+    "balls": 219,
+    "innings": 12
+  },
+  {
+    "name": "Ravindra Jadeja",
+    "team": "Chennai Super Kings",
+    "runs": 267,
+    "balls": 187,
+    "innings": 11
+  },
+  {
+    "name": "C Green",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 255,
+    "balls": 178,
+    "innings": 12
+  },
+  {
+    "name": "Q de Kock",
+    "team": "Lucknow Super Giants",
+    "runs": 250,
+    "balls": 186,
+    "innings": 11
+  },
+  {
+    "name": "AM Rahane",
+    "team": "Chennai Super Kings",
+    "runs": 242,
+    "balls": 196,
+    "innings": 12
+  },
+  {
+    "name": "TH David",
+    "team": "Mumbai Indians",
+    "runs": 241,
+    "balls": 152,
+    "innings": 11
+  },
+  {
+    "name": "A Badoni",
+    "team": "Lucknow Super Giants",
+    "runs": 235,
+    "balls": 171,
+    "innings": 12
+  },
+  {
+    "name": "AR Patel",
+    "team": "Delhi Capitals",
+    "runs": 235,
+    "balls": 179,
+    "innings": 12
+  },
+  {
+    "name": "WG Jacks",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 230,
+    "balls": 131,
+    "innings": 8
+  },
+  {
+    "name": "Andre Russell",
+    "team": "Kolkata Knight Riders",
+    "runs": 222,
+    "balls": 120,
+    "innings": 9
+  },
+  {
+    "name": "R Ravindra",
+    "team": "Chennai Super Kings",
+    "runs": 222,
+    "balls": 138,
+    "innings": 10
+  },
+  {
+    "name": "AK Markram",
+    "team": "Sunrisers Hyderabad",
+    "runs": 220,
+    "balls": 177,
+    "innings": 11
+  },
+  {
+    "name": "Hardik Pandya",
+    "team": "Mumbai Indians",
+    "runs": 216,
+    "balls": 151,
+    "innings": 13
+  },
+  {
+    "name": "Shahbaz Ahmed",
+    "team": "Sunrisers Hyderabad",
+    "runs": 215,
+    "balls": 166,
+    "innings": 12
+  },
+  {
+    "name": "RR Rossouw",
+    "team": "Punjab Kings",
+    "runs": 211,
+    "balls": 116,
+    "innings": 8
+  },
+  {
+    "name": "DA Miller",
+    "team": "Gujarat Titans",
+    "runs": 210,
+    "balls": 139,
+    "innings": 9
+  },
+  {
+    "name": "PP Shaw",
+    "team": "Delhi Capitals",
+    "runs": 198,
+    "balls": 121,
+    "innings": 8
+  },
+  {
+    "name": "Dhruv Jurel",
+    "team": "Rajasthan Royals",
+    "runs": 195,
+    "balls": 141,
+    "innings": 11
+  },
+  {
+    "name": "Ashutosh Sharma",
+    "team": "Punjab Kings",
+    "runs": 189,
+    "balls": 113,
+    "innings": 9
+  },
+  {
+    "name": "R Tewatia",
+    "team": "Gujarat Titans",
+    "runs": 188,
+    "balls": 129,
+    "innings": 9
+  },
+  {
+    "name": "JM Sharma",
+    "team": "Punjab Kings",
+    "runs": 187,
+    "balls": 142,
+    "innings": 12
+  },
+  {
+    "name": "SD Hope",
+    "team": "Delhi Capitals",
+    "runs": 183,
+    "balls": 122,
+    "innings": 9
+  },
+  {
+    "name": "Abdul Samad",
+    "team": "Sunrisers Hyderabad",
+    "runs": 182,
+    "balls": 108,
+    "innings": 12
+  },
+  {
+    "name": "David Warner",
+    "team": "Delhi Capitals",
+    "runs": 168,
+    "balls": 125,
+    "innings": 8
+  },
+  {
+    "name": "RK Singh",
+    "team": "Kolkata Knight Riders",
+    "runs": 168,
+    "balls": 113,
+    "innings": 11
+  },
+  {
+    "name": "RA Tripathi",
+    "team": "Sunrisers Hyderabad",
+    "runs": 165,
+    "balls": 115,
+    "innings": 6
+  },
+  {
+    "name": "A Raghuvanshi",
+    "team": "Kolkata Knight Riders",
+    "runs": 163,
+    "balls": 105,
+    "innings": 7
+  },
+  {
+    "name": "MS Dhoni",
+    "team": "Chennai Super Kings",
+    "runs": 161,
+    "balls": 73,
+    "innings": 11
+  },
+  {
+    "name": "S Dhawan",
+    "team": "Punjab Kings",
+    "runs": 152,
+    "balls": 121,
+    "innings": 5
+  },
+  {
+    "name": "DJ Hooda",
+    "team": "Lucknow Super Giants",
+    "runs": 145,
+    "balls": 105,
+    "innings": 9
+  },
+  {
+    "name": "Naman Dhir",
+    "team": "Mumbai Indians",
+    "runs": 140,
+    "balls": 79,
+    "innings": 7
+  },
+  {
+    "name": "PJ Cummins",
+    "team": "Sunrisers Hyderabad",
+    "runs": 136,
+    "balls": 95,
+    "innings": 10
+  },
+  {
+    "name": "WP Saha",
+    "team": "Gujarat Titans",
+    "runs": 136,
+    "balls": 115,
+    "innings": 9
+  },
+  {
+    "name": "KH Pandya",
+    "team": "Lucknow Super Giants",
+    "runs": 133,
+    "balls": 105,
+    "innings": 12
+  },
+  {
+    "name": "MM Ali",
+    "team": "Chennai Super Kings",
+    "runs": 128,
+    "balls": 98,
+    "innings": 5
+  },
+  {
+    "name": "M Shahrukh Khan",
+    "team": "Gujarat Titans",
+    "runs": 127,
+    "balls": 75,
+    "innings": 7
+  },
+  {
+    "name": "MK Lomror",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 125,
+    "balls": 68,
+    "innings": 10
+  },
+  {
+    "name": "Ramandeep Singh",
+    "team": "Kolkata Knight Riders",
+    "runs": 125,
+    "balls": 62,
+    "innings": 9
+  },
+  {
+    "name": "SO Hetmyer",
+    "team": "Rajasthan Royals",
+    "runs": 113,
+    "balls": 69,
+    "innings": 9
+  },
+  {
+    "name": "LS Livingstone",
+    "team": "Punjab Kings",
+    "runs": 111,
+    "balls": 78,
+    "innings": 7
+  },
+  {
+    "name": "N Wadhera",
+    "team": "Mumbai Indians",
+    "runs": 109,
+    "balls": 84,
+    "innings": 6
+  },
+  {
+    "name": "R Powell",
+    "team": "Rajasthan Royals",
+    "runs": 103,
+    "balls": 68,
+    "innings": 7
+  },
+  {
+    "name": "Rashid Khan",
+    "team": "Gujarat Titans",
+    "runs": 102,
+    "balls": 71,
+    "innings": 8
+  },
+  {
+    "name": "Anuj Rawat",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 98,
+    "balls": 77,
+    "innings": 5
+  },
+  {
+    "name": "R Ashwin",
+    "team": "Rajasthan Royals",
+    "runs": 86,
+    "balls": 74,
+    "innings": 9
+  },
+  {
+    "name": "Arshad Khan",
+    "team": "Lucknow Super Giants",
+    "runs": 83,
+    "balls": 54,
+    "innings": 4
+  },
+  {
+    "name": "V Shankar",
+    "team": "Gujarat Titans",
+    "runs": 83,
+    "balls": 72,
+    "innings": 7
+  },
+  {
+    "name": "Harpreet Brar",
+    "team": "Punjab Kings",
+    "runs": 75,
+    "balls": 54,
+    "innings": 7
+  },
+  {
+    "name": "D Brevis",
+    "team": "Mumbai Indians",
+    "runs": 69,
+    "balls": 59,
+    "innings": 3
+  },
+  {
+    "name": "MA Agarwal",
+    "team": "Sunrisers Hyderabad",
+    "runs": 64,
+    "balls": 57,
+    "innings": 4
+  },
+  {
+    "name": "Rahmanullah Gurbaz",
+    "team": "Kolkata Knight Riders",
+    "runs": 62,
+    "balls": 46,
+    "innings": 2
+  },
+  {
+    "name": "Atharva Taide",
+    "team": "Punjab Kings",
+    "runs": 61,
+    "balls": 39,
+    "innings": 2
+  },
+  {
+    "name": "MR Marsh",
+    "team": "Delhi Capitals",
+    "runs": 61,
+    "balls": 38,
+    "innings": 4
+  },
+  {
+    "name": "R Shepherd",
+    "team": "Mumbai Indians",
+    "runs": 57,
+    "balls": 21,
+    "innings": 5
+  },
+  {
+    "name": "GJ Maxwell",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 52,
+    "balls": 43,
+    "innings": 9
+  },
+  {
+    "name": "Sameer Rizvi",
+    "team": "Chennai Super Kings",
+    "runs": 51,
+    "balls": 43,
+    "innings": 5
+  },
+  {
+    "name": "T Kohler-Cadmore",
+    "team": "Rajasthan Royals",
+    "runs": 48,
+    "balls": 54,
+    "innings": 3
+  },
+  {
+    "name": "Kuldeep Yadav",
+    "team": "Delhi Capitals",
+    "runs": 47,
+    "balls": 41,
+    "innings": 5
+  },
+  {
+    "name": "Sikandar Raza",
+    "team": "Punjab Kings",
+    "runs": 43,
+    "balls": 38,
+    "innings": 2
+  },
+  {
+    "name": "Azmatullah Omarzai",
+    "team": "Gujarat Titans",
+    "runs": 42,
+    "balls": 33,
+    "innings": 4
+  },
+  {
+    "name": "MK Pandey",
+    "team": "Kolkata Knight Riders",
+    "runs": 42,
+    "balls": 31,
+    "innings": 1
+  },
+  {
+    "name": "N Rana",
+    "team": "Kolkata Knight Riders",
+    "runs": 42,
+    "balls": 34,
+    "innings": 2
+  },
+  {
+    "name": "D Padikkal",
+    "team": "Lucknow Super Giants",
+    "runs": 38,
+    "balls": 53,
+    "innings": 7
+  },
+  {
+    "name": "Swapnil Singh",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 37,
+    "balls": 21,
+    "innings": 5
+  },
+  {
+    "name": "Mohammad Nabi",
+    "team": "Mumbai Indians",
+    "runs": 35,
+    "balls": 31,
+    "innings": 5
+  },
+  {
+    "name": "SB Dubey",
+    "team": "Rajasthan Royals",
+    "runs": 33,
+    "balls": 19,
+    "innings": 3
+  },
+  {
+    "name": "KV Sharma",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 31,
+    "balls": 15,
+    "innings": 3
+  },
+  {
+    "name": "Rasikh Salam",
+    "team": "Delhi Capitals",
+    "runs": 28,
+    "balls": 30,
+    "innings": 4
+  },
+  {
+    "name": "Harpreet Singh",
+    "team": "Punjab Kings",
+    "runs": 27,
+    "balls": 34,
+    "innings": 2
+  },
+  {
+    "name": "KS Williamson",
+    "team": "Gujarat Titans",
+    "runs": 27,
+    "balls": 27,
+    "innings": 2
+  },
+  {
+    "name": "JD Unadkat",
+    "team": "Sunrisers Hyderabad",
+    "runs": 24,
+    "balls": 26,
+    "innings": 5
+  },
+  {
+    "name": "SS Prabhudessai",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 24,
+    "balls": 18,
+    "innings": 1
+  },
+  {
+    "name": "Tanush Kotian",
+    "team": "Rajasthan Royals",
+    "runs": 24,
+    "balls": 31,
+    "innings": 1
+  },
+  {
+    "name": "B Kumar",
+    "team": "Sunrisers Hyderabad",
+    "runs": 23,
+    "balls": 29,
+    "innings": 5
+  },
+  {
+    "name": "AJ Turner",
+    "team": "Lucknow Super Giants",
+    "runs": 21,
+    "balls": 18,
+    "innings": 2
+  },
+  {
+    "name": "RD Chahar",
+    "team": "Punjab Kings",
+    "runs": 21,
+    "balls": 15,
+    "innings": 2
+  },
+  {
+    "name": "SN Thakur",
+    "team": "Chennai Super Kings",
+    "runs": 21,
+    "balls": 17,
+    "innings": 3
+  },
+  {
+    "name": "Yudhvir Singh",
+    "team": "Lucknow Super Giants",
+    "runs": 21,
+    "balls": 14,
+    "innings": 2
+  },
+  {
+    "name": "K Rabada",
+    "team": "Punjab Kings",
+    "runs": 20,
+    "balls": 14,
+    "innings": 3
+  },
+  {
+    "name": "Gulbadin Naib",
+    "team": "Delhi Capitals",
+    "runs": 19,
+    "balls": 15,
+    "innings": 1
+  },
+  {
+    "name": "M Jansen",
+    "team": "Sunrisers Hyderabad",
+    "runs": 18,
+    "balls": 13,
+    "innings": 2
+  },
+  {
+    "name": "Saurav Chauhan",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 18,
+    "balls": 15,
+    "innings": 3
+  },
+  {
+    "name": "Sumit Kumar",
+    "team": "Delhi Capitals",
+    "runs": 18,
+    "balls": 24,
+    "innings": 3
+  },
+  {
+    "name": "PP Chawla",
+    "team": "Mumbai Indians",
+    "runs": 15,
+    "balls": 15,
+    "innings": 6
+  },
+  {
+    "name": "G Coetzee",
+    "team": "Mumbai Indians",
+    "runs": 14,
+    "balls": 22,
+    "innings": 5
+  },
+  {
+    "name": "MJ Santner",
+    "team": "Chennai Super Kings",
+    "runs": 14,
+    "balls": 17,
+    "innings": 3
+  },
+  {
+    "name": "Sanvir Singh",
+    "team": "Sunrisers Hyderabad",
+    "runs": 14,
+    "balls": 12,
+    "innings": 3
+  },
+  {
+    "name": "TA Boult",
+    "team": "Rajasthan Royals",
+    "runs": 14,
+    "balls": 16,
+    "innings": 5
+  },
+  {
+    "name": "HV Patel",
+    "team": "Punjab Kings",
+    "runs": 13,
+    "balls": 19,
+    "innings": 4
+  },
+  {
+    "name": "R Sai Kishore",
+    "team": "Gujarat Titans",
+    "runs": 13,
+    "balls": 6,
+    "innings": 2
+  },
+  {
+    "name": "DG Nalkande",
+    "team": "Gujarat Titans",
+    "runs": 12,
+    "balls": 11,
+    "innings": 1
+  },
+  {
+    "name": "JJ Bumrah",
+    "team": "Mumbai Indians",
+    "runs": 12,
+    "balls": 12,
+    "innings": 4
+  },
+  {
+    "name": "Mohammed Siraj",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 12,
+    "balls": 8,
+    "innings": 3
+  },
+  {
+    "name": "UT Yadav",
+    "team": "Gujarat Titans",
+    "runs": 12,
+    "balls": 15,
+    "innings": 2
+  },
+  {
+    "name": "Avesh Khan",
+    "team": "Rajasthan Royals",
+    "runs": 10,
+    "balls": 5,
+    "innings": 3
+  },
+  {
+    "name": "Lalit Yadav",
+    "team": "Delhi Capitals",
+    "runs": 10,
+    "balls": 12,
+    "innings": 2
+  },
+  {
+    "name": "A Manohar",
+    "team": "Gujarat Titans",
+    "runs": 9,
+    "balls": 16,
+    "innings": 2
+  },
+  {
+    "name": "AA Kulkarni",
+    "team": "Lucknow Super Giants",
+    "runs": 9,
+    "balls": 8,
+    "innings": 2
+  },
+  {
+    "name": "L Wood",
+    "team": "Mumbai Indians",
+    "runs": 9,
+    "balls": 3,
+    "innings": 1
+  },
+  {
+    "name": "MA Starc",
+    "team": "Kolkata Knight Riders",
+    "runs": 9,
+    "balls": 11,
+    "innings": 5
+  },
+  {
+    "name": "D Ferreira",
+    "team": "Rajasthan Royals",
+    "runs": 8,
+    "balls": 11,
+    "innings": 2
+  },
+  {
+    "name": "V Viyaskanth",
+    "team": "Sunrisers Hyderabad",
+    "runs": 7,
+    "balls": 5,
+    "innings": 1
+  },
+  {
+    "name": "SH Johnson",
+    "team": "Gujarat Titans",
+    "runs": 6,
+    "balls": 7,
+    "innings": 3
+  },
+  {
+    "name": "Anmolpreet Singh",
+    "team": "Sunrisers Hyderabad",
+    "runs": 5,
+    "balls": 6,
+    "innings": 2
+  },
+  {
+    "name": "Noor Ahmad",
+    "team": "Gujarat Titans",
+    "runs": 5,
+    "balls": 9,
+    "innings": 4
+  },
+  {
+    "name": "A Nortje",
+    "team": "Delhi Capitals",
+    "runs": 4,
+    "balls": 8,
+    "innings": 2
+  },
+  {
+    "name": "Akash Madhwal",
+    "team": "Mumbai Indians",
+    "runs": 4,
+    "balls": 5,
+    "innings": 1
+  },
+  {
+    "name": "Arshdeep Singh",
+    "team": "Punjab Kings",
+    "runs": 4,
+    "balls": 3,
+    "innings": 1
+  },
+  {
+    "name": "MS Wade",
+    "team": "Gujarat Titans",
+    "runs": 4,
+    "balls": 6,
+    "innings": 1
+  },
+  {
+    "name": "Ravi Bishnoi",
+    "team": "Lucknow Super Giants",
+    "runs": 4,
+    "balls": 6,
+    "innings": 3
+  },
+  {
+    "name": "AS Roy",
+    "team": "Kolkata Knight Riders",
+    "runs": 3,
+    "balls": 3,
+    "innings": 1
+  },
+  {
+    "name": "Kumar Kushagra",
+    "team": "Delhi Capitals",
+    "runs": 3,
+    "balls": 7,
+    "innings": 3
+  },
+  {
+    "name": "Mukesh Kumar",
+    "team": "Delhi Capitals",
+    "runs": 3,
+    "balls": 9,
+    "innings": 2
+  },
+  {
+    "name": "RJW Topley",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 3,
+    "balls": 6,
+    "innings": 1
+  },
+  {
+    "name": "RK Bhui",
+    "team": "Delhi Capitals",
+    "runs": 3,
+    "balls": 9,
+    "innings": 2
+  },
+  {
+    "name": "A Kamboj",
+    "team": "Mumbai Indians",
+    "runs": 2,
+    "balls": 2,
+    "innings": 1
+  },
+  {
+    "name": "Akash Deep",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 2,
+    "balls": 2,
+    "innings": 1
+  },
+  {
+    "name": "BR Sharath",
+    "team": "Gujarat Titans",
+    "runs": 2,
+    "balls": 5,
+    "innings": 1
+  },
+  {
+    "name": "JA Richardson",
+    "team": "Delhi Capitals",
+    "runs": 2,
+    "balls": 2,
+    "innings": 1
+  },
+  {
+    "name": "MM Sharma",
+    "team": "Gujarat Titans",
+    "runs": 2,
+    "balls": 15,
+    "innings": 3
+  },
+  {
+    "name": "Mohsin Khan",
+    "team": "Lucknow Super Giants",
+    "runs": 2,
+    "balls": 1,
+    "innings": 1
+  },
+  {
+    "name": "Naveen-ul-Haq",
+    "team": "Lucknow Super Giants",
+    "runs": 2,
+    "balls": 4,
+    "innings": 3
+  },
+  {
+    "name": "RJ Gleeson",
+    "team": "Chennai Super Kings",
+    "runs": 2,
+    "balls": 2,
+    "innings": 1
+  },
+  {
+    "name": "Shivam Singh",
+    "team": "Punjab Kings",
+    "runs": 2,
+    "balls": 3,
+    "innings": 1
+  },
+  {
+    "name": "I Sharma",
+    "team": "Delhi Capitals",
+    "runs": 1,
+    "balls": 7,
+    "innings": 2
+  },
+  {
+    "name": "KA Maharaj",
+    "team": "Rajasthan Royals",
+    "runs": 1,
+    "balls": 2,
+    "innings": 1
+  },
+  {
+    "name": "LB Williams",
+    "team": "Delhi Capitals",
+    "runs": 1,
+    "balls": 2,
+    "innings": 1
+  },
+  {
+    "name": "LH Ferguson",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 1,
+    "balls": 1,
+    "innings": 1
+  },
+  {
+    "name": "MJ Suthar",
+    "team": "Gujarat Titans",
+    "runs": 1,
+    "balls": 2,
+    "innings": 1
+  },
+  {
+    "name": "SZ Mulani",
+    "team": "Mumbai Indians",
+    "runs": 1,
+    "balls": 1,
+    "innings": 1
+  },
+  {
+    "name": "VG Arora",
+    "team": "Kolkata Knight Riders",
+    "runs": 1,
+    "balls": 1,
+    "innings": 2
+  },
+  {
+    "name": "Vijaykumar Vyshak",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 1,
+    "balls": 3,
+    "innings": 2
+  },
+  {
+    "name": "Mayank Dagar",
+    "team": "Royal Challengers Bengaluru",
+    "runs": 0,
+    "balls": 1,
+    "innings": 1
+  },
+  {
+    "name": "TU Deshpande",
+    "team": "Chennai Super Kings",
+    "runs": 0,
+    "balls": 1,
+    "innings": 1
+  },
+  {
+    "name": "Washington Sundar",
+    "team": "Sunrisers Hyderabad",
+    "runs": 0,
+    "balls": 1,
+    "innings": 2
+  }
+]

@@ -1,0 +1,56 @@
+﻿.page.landing {background:#f4f3ed;color:#171716;font-family:Arial,sans-serif;overflow:clip;--lime:#ddfa78;--signal:#426400}
+.page.landing[data-theme=dark] {background:#171717;color:#fafaf8;--signal:var(--lime)}
+.landing header {border:0;padding:18px 0}
+.landing .wrap {width:94%}
+.landing header button {background:none;border-color:currentColor;font-weight:400;font-size:13px}
+.stage {padding:0 0 32px;text-align:center}
+.headline {position:relative;width:fit-content;margin:clamp(24px,4vh,70px) auto clamp(42px,7vh,95px)}
+.headline h1 {font-size:min(12.6vw,15.3vh,200px);line-height:.96;letter-spacing:-.082em;font-weight:600;padding-right:.08em}
+.headline i {position:absolute;display:flex;align-items:center;gap:7px;background:#fff;color:#161616;font:600 clamp(11px,.92vw,16px) Arial;padding:.62em 1em;box-shadow:0 3px 10px #0002;border-radius:30px;pointer-events:none}
+.headline i:before {content:'';position:absolute;left:-1.9em;top:-.9em;width:1.5em;height:1.65em;background:var(--pin);clip-path:polygon(0 0,100% 65%,52% 62%,32% 100%)}
+.headline i:after {content:'';width:.65em;height:.65em;background:var(--pin);border-radius:50%;order:-1}
+.headline i:nth-of-type(1) {left:6%;top:20%;--pin:#caeb4d;transform:rotate(-6deg)}
+.headline i:nth-of-type(2) {left:86%;top:38%;--pin:#b7a0ff;transform:rotate(6deg)}
+.headline i:nth-of-type(3) {left:23%;top:92%;--pin:#ff9e73;transform:rotate(-4deg)}
+.track {height:calc(14.4vw + 102px);position:relative;touch-action:pan-y;overflow:clip}
+.ticket {display:block;position:absolute;top:52%;left:50%;background:#fff;color:#161616;padding:4px;border-radius:12px;text-align:left;will-change:transform}
+.ticket:focus-visible {outline:3px solid var(--signal)}
+.ticket[data-sport=cricket] {--paper:#ffbcd6}
+.ticket[data-sport=football] {--paper:#deff72}
+.ticket[data-sport=basketball] {--paper:#392271}
+.ticket[data-sport=formula-1] {--paper:#ff704e}
+.ticket[data-sport=tennis] {--paper:#14674e}
+.ticket[data-sport=kabaddi] {--paper:#ffd151}
+.poster {aspect-ratio:1.45;position:relative;isolation:isolate;overflow:hidden;background:var(--paper,#91cfff);border-radius:8px;display:grid;place-items:center}
+.poster:before {content:'';position:absolute;width:130%;height:65%;border:1px solid #ffffff85;border-radius:50%;box-shadow:0 0 0 7px #ffffff30,0 0 0 15px #ffffff20;transform:rotate(-30deg);z-index:-1}
+.poster img,.poster svg {position:absolute;width:41%;filter:drop-shadow(0 12px 7px #0003)}
+.poster .glyph {font:8vw/1 "Segoe UI Emoji";filter:drop-shadow(0 9px 7px #0002)}
+.caption {display:flex;align-items:center;justify-content:space-between;padding:10px 6px 6px;gap:3px}
+.caption b {letter-spacing:-.035em;font-size:clamp(14px,1.15vw,22px)}
+.caption small {font-size:clamp(10px,.75vw,14px);color:inherit;letter-spacing:0;font-weight:400;border:1px solid #777;border-radius:24px;padding:4px 7px;white-space:nowrap}
+.controls {display:flex;justify-content:center;align-items:center;gap:4px}
+.controls button {background:#eee;color:#171717;padding:7px 15px;border:none;font-size:13px}
+.controls button:first-child,.controls button:hover {background:var(--lime)}
+.controls button:last-child {margin-left:6px;width:32px;padding:7px 0}
+.controls button.mark {background:transparent;display:grid;place-items:center;width:24px;height:40px;padding:0}
+.mark:after {content:'';width:85%;height:3px;border-radius:2px;background:currentColor}
+.controls button.mark {color:#858585}
+.controls .mark[aria-current],.controls .mark:hover {color:var(--signal)}
+@media(max-width:949px){
+ .track {height:calc(20vw + 112px)}
+ .poster .glyph {font-size:12vw}
+}
+@media(max-width:619px){
+ .landing .wrap {width:90%}
+ .track {height:calc(44vw + 84px)}
+ .headline {margin:9vh auto 7vh}
+ .headline h1 {font-size:13.5vw;line-height:1.04}
+ .headline i {font-size:9px;padding:5px 8px}
+ .headline i:nth-of-type(1) {left:8%;top:-14%}
+ .headline i:nth-of-type(2) {left:auto;right:1%;top:57%}
+ .headline i:nth-of-type(3) {top:96%}
+ .poster .glyph {font-size:26vw}
+ .controls {gap:1px}
+ .controls button {padding:7px 11px}
+}
+

@@ -1,0 +1,136 @@
+﻿@import "tailwindcss";
+
+.page {
+  --surface: white;
+  --line: #dee1f0;
+  --muted: #535d76;
+  --accent: #4944ce;
+  background: #f6f7fc;
+  color: #141832;
+  font-family: "Segoe UI", sans-serif;
+}
+.page[data-theme=dark] {
+  --surface: #191d35;
+  --line: #343958;
+  --muted: #b6bed8;
+  --accent: #adaaff;
+  background: #0d1021;
+  color: #f4faf7;
+}
+.wrap { width: min(1120px, 90%); margin: auto }
+header { border-bottom: 1px solid var(--line); padding: 18px 0 }
+button, li, .panel { border: 1px solid var(--line); background: var(--surface); border-radius: 18px }
+button { cursor: pointer; padding: 8px 16px; font-size: 14px; font-weight: 600 }
+button:hover { border-color: var(--accent) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+main { padding: clamp(32px,5vw,64px) 0 }
+h1, h2 { font-weight: 750; letter-spacing: -.045em; line-height: 1.1 }
+h1 { font-size: clamp(34px,5vw,58px) }
+span, .back { color: var(--accent) }
+.back { display: inline-block; margin-bottom: 24px }
+p { color: var(--muted); margin: 12px 0 30px; font-size: 17px }
+.hero, .panel { padding: clamp(24px,4vw,50px); border-radius: 24px; margin-bottom: 38px }
+.hero { background: radial-gradient(circle at 80% 50%,#7352df,#342887 43%,#111946); color: white }
+.hero img { position: absolute; right: 0; top: 0; height: 100%; width: 58%; object-fit: cover; object-position: 68% }
+.hero h2 { font-size: clamp(42px,6vw,76px); margin: 12px 0 30px }
+small { color: #e0e4ff; font-size: 11px; font-weight: bold; letter-spacing: .13em }
+strong { display: inline-block; border-radius: 30px; background: #e0e4ff; color: #201959; padding: 12px 22px }
+.hero:hover strong { background: white }
+section h2 { font-size: 26px; margin-bottom: 20px }
+li { padding: 22px; font-size: 18px }
+li div { font-size: 34px; margin-bottom: 14px }
+@media (max-width: 600px) {
+  .hero img { height: 70%; width: 44%; top: 2% }
+  li { padding: 16px }
+}
+
+.cricket { font-variant-numeric: tabular-nums }
+.cricket nav a { padding: 10px 14px; border-radius: 12px; font-weight: 600 }
+.cricket nav a:hover, .batter { background: var(--surface) }
+.cricket nav a[aria-current], .cricket button { background: #5046d5; color: white }
+.sheet, .batter { border: 1px solid var(--line); border-radius: 22px; padding: clamp(12px,3vw,32px) }
+.sheet { background: var(--surface); margin-top: 20px }
+.sheet :is(input,select) { background: var(--surface); border: 1px solid var(--line); padding: 10px 14px; border-radius: 12px; max-width: 100%; min-width: 0 }
+.sheet input { flex: 1 1 220px }
+.batter select { width: 100%; font-weight: bold }
+table { width: 100%; margin-top: 18px; white-space: nowrap }
+th,td { text-align: right; padding: 14px 10px; border-bottom: 1px solid var(--line) }
+thead { font-size: 14px; color: var(--muted) }
+th:first-child { text-align: left; position: sticky; left: 0; background: var(--surface) }
+th span { display: inline-block; width: 28px }
+em { display: block; margin-left: 28px; font: 14px "Segoe UI",sans-serif; color: var(--muted) }
+.highlight { color: var(--accent); font-weight: bold }
+.cricket select { background: var(--surface); border: 1px solid var(--line); padding: 10px; border-radius: 12px; max-width: 100% }
+.cricket th span { width: 48px }
+.cricket th em { margin-left: 48px; max-width: 175px; overflow: hidden; text-overflow: ellipsis }
+.cricket th a:hover { text-decoration: underline }
+.cricket .batter { min-width: 0 }
+@media (max-width: 600px) {
+  .cricket th:first-child { white-space: normal; max-width: 150px; min-width: 125px }
+  .cricket th span { display: block }
+  .cricket th em { margin-left: 0; white-space: nowrap; max-width: 115px }
+}
+
+.international {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.league,.franchise,.archive-cover {border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.pitch {background:linear-gradient(90deg,#07152b 48%,transparent 73%),url('/Phil_Hughes_batting_2.jpg') right 24%/48% auto no-repeat #07152b;color:white;display:flex;flex-direction:column;justify-content:center;aspect-ratio:3;padding:5%}
+.pitch.Women {background-image:linear-gradient(90deg,#07152b 48%,transparent 73%),url('/Ellyse_Perry_bowling_4.jpg')}
+.pitch small,.franchise small {color:#c6bdff}
+.Women small {color:#86f3e7}
+.pitch h2 {font-size:clamp(30px,3.2vw,44px);margin:8px 0 0;line-height:1}
+.record-row {display:grid;grid-template-columns:25% 1fr auto 12px;gap:10px;align-items:center;padding:14px 5%;border-bottom:1px solid var(--line);font-size:15px}
+.record-row:last-child {border:0}
+.record-row time {display:block;font-size:12px;color:var(--muted)}
+.record-row span,.record-row b {font-size:18px;font-weight:700}
+.record-row i {font:24px/1 sans-serif;color:var(--muted)}
+.legend {font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--muted);padding-block:12px}
+.record-row[href]:hover,.record-row[href]:focus-visible {background:color-mix(in srgb,var(--accent) 10%,var(--surface));outline-offset:-4px}
+.franchise,.shortcuts {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.franchise {margin:22px 0;padding:26px 3%;justify-content:space-between;background:#191840;color:#fff;font-size:14px}
+.franchise h2 {margin:7px 0;font-size:28px}
+.shortcuts a {padding:12px 16px;border:1px solid #73719c;border-radius:12px;font-weight:600}
+.shortcuts a:first-child {background:#dedaff;color:#211957}
+.shortcuts a:hover {background:white;color:#211957}
+.archive-cover {aspect-ratio:auto;margin:18px 0 22px;padding:26px 4%;background-position:center,right 23%;background-size:cover,min(48%,380px) auto;background-image:linear-gradient(90deg,#07152b calc(100% - min(48%,380px)),transparent 85%),url("/Phil_Hughes_batting_2.jpg")}
+.archive-cover h2 {margin:16px 0 10px;max-width:55%}
+.archive-cover a {width:fit-content;font-size:14px}
+.archive-cover a:hover {text-decoration:underline}
+.pavilion>p:last-child {font-size:14px}
+@media(max-width:850px){
+  .international {grid-template-columns:1fr}
+  .pitch {min-height:145px}
+  .franchise {padding:22px}
+}
+@media(max-width:500px){
+  .pitch {background-position:center,right 18%}
+  .record-row {padding-inline:4%;font-size:13px;gap:6px}
+  .record-row span,.record-row b {font-size:16px}
+  .record-row time,.legend {font-size:10px}
+  .shortcuts {gap:6px}
+  .shortcuts a {font-size:13px;padding:10px}
+}
+
+.pitch.archive-cover.Women {background-image:linear-gradient(90deg,#07152b calc(100% - min(48%,380px)),transparent 85%),url("/Ellyse_Perry_bowling_4.jpg")}
+.query-links,.choices {display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.query-links a {padding:10px 0;margin-right:12px;color:var(--muted);font-weight:650}
+.query-links a[aria-current] {border-bottom:3px solid var(--accent);color:var(--accent)}
+.lab small,.arcade button small {color:var(--accent)}
+.lab h2 {margin:20px 0}
+.lab h3 {font-size:22px;font-weight:700;margin:16px 0}
+.conditions,.arcade {display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));margin:24px 0}
+.conditions label {color:var(--muted);font-size:14px;font-weight:600;min-width:0}
+.conditions :is(select,input) {display:block;width:100%;margin-top:6px}
+.arcade button {text-align:left;padding:24px;display:flex;flex-direction:column;gap:10px;color:var(--muted);background:var(--surface);font-weight:400;font-size:16px}
+.arcade b {color:var(--accent);font-size:23px;letter-spacing:-.04em}
+.lab button:disabled {opacity:.6;cursor:default}
+.lab .choices button {flex:1 1 175px;padding:20px}
+.choices button div {font-weight:400;font-size:12px}
+.lab details,.credits {margin-top:24px;color:var(--muted);font-size:14px}
+summary {cursor:pointer}
+.credits a {text-decoration:underline}
+.lab .sheet button {margin:3px;overflow-wrap:anywhere}
+.pitch {width:100%;max-width:100%;background-position:center,right top}.league{min-width:0}.pitch.archive-cover{background-position:center,right top}
+.brand {display:inline-flex;align-items:center;gap:10px;color:inherit;border-radius:8px}
+.brand img {width:clamp(30px,3vw,38px);height:auto}
+.brand svg {width:clamp(112px,11vw,155px);height:auto}
+@media(max-width:400px){.brand{gap:6px}.brand svg{width:100px}}

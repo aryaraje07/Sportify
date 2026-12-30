@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Sportify</title>
+  <rect width="64" height="64" rx="16" fill="#d1fa63"/>
+  <path fill="#101619" d="M54 12H26Q21 12 18 17L10 30H32L40 22H48Z M10 52H38Q43 52 46 47L54 34H32L24 42H16Z"/>
+  <path fill="#101619" d="M19 24L41 21L30 31H45L23 44L33 34H15L10 30Z"/>
+</svg>

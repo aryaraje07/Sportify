@@ -1,0 +1,150 @@
+﻿.page:has(.cricket){
+  --surface:#fff;--line:#dbe1df;--muted:#52615c;--accent:#316654;--panel:#edf1ef;
+  --text:#151d1b;--signal:#d5fc78;--game-sky:#abe2ff;--gold:#ffca77;--mint:#91ebcd;--lime:#d5fc78;--game-rose:#ffb2c9;--game-violet:#c9bbff;
+  background:#f6f8f6;color:var(--text);font-family:Arial,sans-serif;
+}
+.page[data-theme=dark]:has(.cricket){
+  --surface:#202423;--panel:#191d1c;--line:#363b39;--text:#f8faf7;--muted:#b0bab6;--accent:var(--signal);background:#121514;
+}
+.page:has(.cricket) header {padding:14px 0}
+.page:has(.cricket) main {padding:25px 0 50px}
+.page:has(.cricket) main>.back {margin:0 12px 0 0;font-size:14px;color:var(--muted)}
+.page:has(.cricket) main>.back:after {content:'/';margin-left:12px;opacity:.55}
+.page:has(.cricket) main>h1 {display:inline;font-size:17px;letter-spacing:-.02em}
+main>.cricket>nav[aria-label="Cricket sections"] {float:right;display:inline-flex;margin:-6px 0 0;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:50px;gap:1px}
+main>.cricket>nav[aria-label="Cricket sections"] a {background:transparent;color:var(--muted);padding:7px 21px;border-radius:40px;font-size:14px}
+main>.cricket>nav[aria-label="Cricket sections"] a[aria-current] {background:var(--signal);color:#172213}
+main>.cricket>:not(nav){clear:both}
+main>.cricket>.pavilion,main>.cricket>.cricket {padding-top:18px}
+.cricket .sheet,.league,.franchise {border-radius:18px}
+.cricket .franchise {background:#1c3029}
+.cricket .shortcuts a:first-child,.cricket nav[aria-label=Cricket] a[aria-current],.cricket .sheet:not(.court) button {background:var(--signal);color:#162019}
+.cricket .query-links {--accent:inherit}
+.cricket .sheet:not(.court) button:hover {background:#bfed54}
+.cricket .batter {border-top:5px solid var(--mint)}
+.cricket .batter+ .batter {border-color:var(--game-violet)}
+.cricket .batter>div {padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cricket .sheet thead {background:var(--panel)}
+.cricket .sheet tbody tr:hover {background:var(--panel)}
+.cricket .sheet summary {color:var(--text)}
+.page:has(.arena) {--signal:#ffd45f;--accent:#6339bb;background:#f4f2ff}
+.page[data-theme=dark]:has(.arena) {--surface:#201939;--panel:#2a2045;--muted:#d0cbe6;--line:#453960;--accent:#ffdb73;background:radial-gradient(ellipse at 85% 12%,#242050,transparent 50%),#100c21}
+.page:has(.arena) main {max-width:990px}
+.sky {--pop:#75dcff;--end:#bebaff}
+.gold {--pop:#ffb439;--end:#ffe475}
+.lime {--pop:#bcf566;--end:#fff3a4}
+.mint {--pop:#59ecc7;--end:#7fdcff}
+.rose {--pop:#ff95af;--end:#ffc074}
+.violet {--pop:#c4a1ff;--end:#ffbdec}
+.arena {padding-top:26px}
+.arena .game-bar,.court-top,.squad-list>div,.arena .today {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.game-bar {margin-bottom:18px;flex-wrap:wrap}
+.arena h2,.tile b {font:400 clamp(34px,4vw,54px)/1.18 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:0}
+.arena .game-bar small {color:var(--muted)}
+.arena button {background:var(--surface);border:1px solid var(--line);color:var(--text)}
+.arena button:hover {border-color:var(--accent)}
+.badge {width:24px;height:24px;flex:none}
+.arena .today {width:100%;background:#211936;border-color:#574572;justify-content:start;text-align:left;padding:12px 18px;border-radius:14px;color:#ffda65}
+.today b,.tile strong {text-transform:uppercase;letter-spacing:.04em}
+.today i {margin-left:auto;font:22px Arial}
+.today span {color:#ded8f8}
+.arena .filters {display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.filters button {border-radius:40px}
+.filters button[aria-pressed=true] {background:var(--text);color:var(--surface)}
+.tiles {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.arena .tile,.arena .court {
+  background:linear-gradient(125deg,color-mix(in srgb,var(--pop) 14%,#141029),#19152f 78%);
+  border:1.5px solid color-mix(in srgb,var(--pop) 75%,#18132d);
+  border-radius:22px;box-shadow:0 7px 20px #07041122;
+}
+.arena .tile {grid-column:span 2;display:flex;flex-direction:column;position:relative;isolation:isolate;padding:21px;text-align:left;min-height:206px;overflow:hidden}
+.tiles[data-filter=All] .tile:nth-child(-n+2),.tiles[data-filter=Trivia] .tile,.tiles[data-filter=Draft] .tile:nth-child(-n+2) {grid-column:span 3}
+.tiles[data-filter=All] .tile[data-mode=mystery] {grid-column:1/-1}
+.tile .badge {position:absolute;top:18px;right:-6px;width:122px;height:122px;color:var(--pop);opacity:.16;transform:rotate(-14deg);z-index:-1}
+.arena .tile small,.arena .court h2 {color:var(--pop)}
+.tile small,.court-top {text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:11px}
+.tile b {font-size:clamp(29px,3vw,40px);margin:5px 0 8px;color:var(--pop);background:linear-gradient(white,var(--pop));background-clip:text;-webkit-text-fill-color:transparent}
+.tile span {color:#eeeafb;font-size:15px;line-height:1.4;font-weight:500;margin-bottom:14px;max-width:90%}
+.tile .best {color:#ffdf77}
+.tile strong {display:block;width:100%;text-align:center;margin-top:auto;background:linear-gradient(105deg,var(--pop),var(--end));color:#111025;font:900 15px Arial;border-radius:12px;padding:12px}
+.arena .tile:is(:hover,:focus-visible) {border-color:var(--pop);box-shadow:0 0 24px color-mix(in srgb,var(--pop) 25%,transparent)}
+.arena .court {--text:#fff;--muted:#d0cbe6;--line:#584a71;--panel:#312749;--surface:#201939;--accent:var(--pop);--jade:#80eed0;color:white;padding:clamp(16px,3vw,34px);margin-top:0}
+.court-top {display:flex;color:var(--pop)}
+.arena .court h2 {font-size:40px}
+.arena .court button {border-radius:13px;padding:13px 16px;background:var(--panel)}
+.arena .court button:enabled:is(:hover,:focus-visible) {background:var(--pop);color:#151919}
+.arena .court .game-bar button {padding:9px 14px}
+@media(prefers-reduced-motion:no-preference){
+ .tile,.tile .badge {transition:transform .22s,box-shadow .22s}
+ .tile:hover {transform:translateY(-3px)}
+ .tile:hover .badge {transform:rotate(0deg)}
+}
+@media(max-width:850px){.arena .tiles .tile {grid-column:span 3}.arena .tiles .tile:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:600px){
+ .arena .tiles .tile {grid-column:1/-1!important;min-height:175px;padding:18px}
+ .arena .filters {gap:5px}
+ .arena .filters button {font-size:13px;padding:7px 10px}
+ .arena .today {display:grid;grid-template-columns:auto 1fr auto;gap:6px}
+ .today span {grid-column:1/-1;font-size:12px}
+ .today i {grid-row:1;grid-column:3}
+}
+.court-top {justify-content:flex-start;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:23px}
+.court-top span {margin-left:auto;color:var(--muted)}
+.arena .court button {border-radius:13px;background:var(--panel);margin:0;padding:13px 16px}
+.arena .court button:enabled:is(:hover,:focus-visible),.arena .court button:not(.block):not(.rival):only-child {background:var(--pop);color:#151919}
+.arena .court .choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.arena .court .choices button {min-height:82px;text-align:left;font-size:16px;overflow-wrap:anywhere}
+.arena .court .choices button div {margin-top:4px;opacity:.8}
+.initials {display:block;background:var(--pop);color:#161a18;width:36px;text-align:center;line-height:36px;border-radius:50%;font-size:13px;margin-bottom:10px}
+.arena .court h3 {font-size:clamp(22px,2vw,32px);line-height:1.18;letter-spacing:-.04em}
+.arena .court p {margin:14px 0 20px;font-size:16px}
+.tally {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tally div {background:var(--panel);border-radius:14px;padding:14px;font-size:13px;color:var(--muted)}
+.tally b {display:block;font-size:clamp(21px,2vw,34px);color:var(--text)}
+.court progress {width:100%;height:10px;accent-color:#48ad8b;margin:15px 0}
+.squad-list>div {font-size:13px;padding:10px 0;border-top:1px solid var(--line)}
+.court .block {width:100%;text-align:left}
+.arena .court .block:disabled,.arena .court .grid button:disabled {background:color-mix(in srgb,var(--pop) 20%,var(--surface));opacity:1}
+.arena .court .grid button {min-height:90px;overflow-wrap:anywhere}
+.arena .court select {width:100%;margin:0 0 14px}
+.arena .court .rival {width:48%;min-height:130px;font-size:18px;margin:1%}
+.court button+button:not(.grid button,.choices button,.rival,.block){margin-left:8px}
+.court [role=status]:not(:empty){margin:16px 0;padding:13px;border-left:4px solid var(--pop);background:var(--panel)}
+.court .quiz button[data-result=yes] {background:#a6efbd;color:#153421;opacity:1}
+.court .quiz button[data-result=no] {background:#ffbeca;color:#501a23;opacity:1}
+.arena p.source-note {font-size:13px;margin:24px 0}
+
+@media(max-width:600px){
+ .arena .court .grid button {font-size:12px;padding:6px}
+ .arena .court .choices button {padding:12px;font-size:14px}
+ .tally div {padding:10px}
+ main>.cricket>nav[aria-label="Cricket sections"] a {padding:6px 12px;font-size:13px}
+ .page:has(.cricket) main>.back {font-size:13px;margin-right:6px}
+ .page:has(.cricket) main>.back:after {margin-left:6px}
+ .court-top {font-size:10px}
+ .court-top span {white-space:nowrap}
+}
+
+
+.arena .game-bar h2 span {color:var(--accent)}
+.quiz-clock {display:flex;align-items:center;gap:12px;margin:14px 0;--clock:#148769}
+.court .quiz-clock,.page[data-theme=dark] .quiz-clock {--clock:#69e7c6}
+.quiz-clock[data-low=true] {--clock:#b82034}
+.court .quiz-clock[data-low=true],.page[data-theme=dark] .quiz-clock[data-low=true] {--clock:#ff928f}
+.cricket .quiz-clock b {font:700 18px/1.2 monospace;color:var(--clock)}
+.quiz-clock>div {flex:1;height:7px;border-radius:8px;background:#918ca957;overflow:hidden}
+.quiz-clock i {display:block;height:100%;background:var(--clock)}
+.cricket .sheet .quiz-clock button {margin-left:auto;padding:7px 10px;font-size:12px;flex:none}
+.cricket .sheet button.sound-toggle,.arena button.sound-toggle {font-size:13px;padding:8px 12px;white-space:nowrap}.arena .filters .sound-toggle{order:1;margin-left:auto}.quiz-clock {flex-wrap:wrap}@media(max-width:460px){.arena .court .game-bar button {font-size:12px;padding:8px}.arena .court .game-bar {gap:4px}}
+.season-select {display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.arena .scope-note {font-size:14px;margin:0 0 16px}
+.arena .court .court-top span {white-space:nowrap}
+.ask form,.summary-line {display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.sheet.ask form input {font-size:17px;min-height:54px;flex:1 1 340px}
+.ask form button {flex:1 0 110px;max-width:160px}
+.ask p {font-size:15px;margin:14px 0}
+.ask [role=alert]{border-left:4px solid #f89d49;padding:10px}
+.summary-line span {background:var(--panel);color:var(--text);border-radius:8px;font-size:14px;padding:8px 12px}
+.ask [role=status] {padding:14px 0;border-top:1px solid var(--line)}
+.ask [role=status] h3 {margin:0 0 6px;color:var(--accent)}
+.ask .conditions select {width:100%}

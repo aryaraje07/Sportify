@@ -1,0 +1,18 @@
+﻿const symbols:Record<string,string>={
+  season:'M7 3H17V9A5 5 0 0 1 7 9ZM7 5H3Q3 11 8 11M17 5H21Q21 11 16 11M12 14V20M7 21H17',
+  power:'M14 2L4 14H11L10 22L20 9H13Z',
+  mystery:'M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21M8 8Q10 5 12 8Q13 10 10 11M10 13V13.1',
+  daily:'M21 12A9 9 0 1 1 12 3M17 12A5 5 0 1 1 12 7M12 12L21 3M17 3V7H21',
+  bid:'M4 10L12 2L17 7L9 15ZM12 12L21 21M3 20H12',
+  blind:'M3 6H6M10 6H21M3 12H6M10 12H17M3 18H6M10 18H14',
+  outsider:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM17.5 13L22 17.5L17.5 22L13 17.5Z',
+  line:'M7 20V4L3 8M7 4L11 8M17 4V20L13 16M17 20L21 16',
+  duel:'M3 3L6 4L19 17M16 20L21 15M21 21L18 18M21 3L18 4L14 8M9 15L3 21M3 15L9 21',
+  clue:'M5 3H19V21H5ZM9 8H15M9 12H15M9 16H12',
+  grid:'M3 3H21V21H3ZM9 3V21M15 3V21M3 9H21M3 15H21',
+  squad:'M16 8A4 4 0 1 1 8 8A4 4 0 1 1 16 8M5 21Q5 15 12 15Q19 15 19 21M2 9H5M19 9H22'
+}
+export function Badge({mode}:{mode:string}){
+  return <svg className="badge" aria-hidden="true" viewBox="0 0 24 24"><path d={symbols[mode]} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+}
+

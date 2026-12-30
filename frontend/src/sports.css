@@ -1,0 +1,90 @@
+﻿.page {
+  --jade:#006951; --sky:#1555b6; --sun:#994300; --berry:#ab1956; --iris:#6040bd;
+  background-image:radial-gradient(ellipse at 90% 0%,#00bba713,transparent 55%),radial-gradient(ellipse at 0 70%,#8252ff0c,transparent 50%);
+}
+.page[data-theme=dark] {
+  --jade:#5be6bd; --sky:#81c1ff; --sun:#ffc17b; --berry:#ff91bd; --iris:#b8a4ff;
+}
+.hero[data-sport=cricket] {
+  isolation:isolate;
+  background:radial-gradient(ellipse at 85% 120%,#00ad91,transparent 55%),linear-gradient(115deg,#101435 14%,#233889 57%,#077589);
+}
+.hero small {color:#82ffdc}
+.hero strong {background:#a1ffe0;color:#072844}
+.delivery {position:absolute;inset:0 0 0 50%;display:grid;place-items:center;z-index:-1}
+.delivery:before,.delivery:after {content:"";position:absolute;width:83%;aspect-ratio:1;border:1px dashed #b5fff95c;border-radius:50%;transform:rotate(-21deg) scaleY(.42)}
+.delivery:after {width:116%;border:1px solid #a8fff850;box-shadow:0 0 0 9px #87f7ff12,0 0 0 19px #87f7ff09}
+.delivery i {width:min(19vw,204px);aspect-ratio:1;background:url('/cricket-ball.svg') center/contain no-repeat;filter:drop-shadow(0 20px 18px #0007);z-index:1}
+.delivery b {position:absolute;font:bold italic clamp(60px,10vw,122px)/1 system-ui;color:#ffdf61;opacity:0;transform:rotate(-10deg);text-shadow:0 5px #90233e;z-index:2}
+.page li[data-sport],.arcade button {
+  --ink:var(--iris); color:var(--ink);
+  background:linear-gradient(125deg,color-mix(in srgb,var(--ink) 12%,var(--surface)),var(--surface));
+  border-color:color-mix(in srgb,var(--ink) 25%,var(--line));
+}
+.page li[data-sport=football],.arcade button:nth-child(5n+1) {--ink:var(--jade)}
+.page li[data-sport=basketball],.arcade button:nth-child(5n+2) {--ink:var(--sun)}
+.page li[data-sport=formula-1],.arcade button:nth-child(5n+3) {--ink:var(--berry)}
+.page li[data-sport=tennis],.arcade button:nth-child(5n+4) {--ink:var(--sky)}
+.page li[data-sport] {overflow:hidden}
+.page li[data-sport] div {height:48px;display:flex;align-items:center}
+.arcade button {color:var(--muted);border-top:4px solid var(--ink)}
+.arcade button :is(b,small) {color:var(--ink)}
+.arcade button:hover {border-color:var(--ink)}
+.cricket nav[aria-label="Cricket sections"] a:first-child {--tone:var(--berry)}
+.cricket nav[aria-label="Cricket sections"] a:last-child {--tone:var(--jade)}
+.cricket nav[aria-label="Cricket sections"] a {color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,var(--surface))}
+.cricket nav[aria-label="Cricket sections"] a[aria-current] {background:var(--tone);color:var(--surface)}
+.league:first-child,.lab {--accent:var(--sky)}
+.league:last-child,.query-links {--accent:var(--jade)}
+.franchise {background:linear-gradient(115deg,#301652,#67264c)}
+.franchise small {color:#ffcc83}
+.shortcuts a:first-child {color:#45204b;background:#ffda93}
+.lab.sheet > .flex button:nth-child(2) {background-color:#006c60}
+
+.lab .sport-range {display:block;width:100%;max-width:410px;min-width:0;font-weight:600;font-size:14px}
+.sport-range span {display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
+.sport-range b {color:var(--jade);font-variant-numeric:tabular-nums}
+.sheet .sport-range input[type=range] {
+  width:100%;height:44px;display:block;appearance:none;cursor:pointer;padding:0;margin:0;border:0;flex:none;
+  background:linear-gradient(90deg,#009f89,var(--sky) var(--fill),var(--line) var(--fill)) center/100% 6px no-repeat;
+}
+.sport-range input::-webkit-slider-thumb {
+  appearance:none;width:30px;height:30px;border:2px solid white;border-radius:50%;background:var(--ball) center/cover;box-shadow:0 2px 6px #0005;transform:rotate(var(--spin));
+}
+.sport-range input::-moz-range-thumb {
+  width:26px;height:26px;border:2px solid white;border-radius:50%;background:var(--ball) center/cover;box-shadow:0 2px 6px #0005;transform:rotate(var(--spin));
+}
+@media(max-width:600px){
+  .delivery {left:60%}
+  .delivery i {width:25vw}
+  .hero strong {padding:10px 14px;font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero:is(:hover,:focus-visible,:active) .delivery i {animation:loft 1.45s both}
+  .hero:is(:hover,:focus-visible,:active) .delivery b {animation:score 1.45s both}
+  .page li[data-sport=football]:hover img {animation:kick 1.15s both}
+  .arcade button,.league,.shortcuts a {transition:transform .22s,box-shadow .22s}
+  .arcade button:is(:hover,:focus-visible),.league:focus-within,.shortcuts a:hover {transform:translateY(-4px);box-shadow:0 10px 20px #08173518}
+}
+@media(prefers-reduced-motion:reduce){
+  .sport-range input {--spin:0deg!important}
+  .hero:is(:hover,:focus-visible) .delivery b {opacity:1;transform:translate(55%,-40%) rotate(-10deg) scale(.6)}
+}
+@keyframes loft {
+  0% {transform:none}
+  23% {transform:translate(-38%,37%) rotate(-110deg) scale(.68)}
+  46%,68% {transform:translate(92%,-126%) rotate(470deg) scale(.18)}
+  100% {transform:rotate(720deg)}
+}
+@keyframes score {
+  0%,27%,85%,100% {opacity:0;scale:.45}
+  42% {opacity:1;scale:1.2}
+  54%,70% {opacity:1;scale:1}
+}
+@keyframes kick {
+  30% {transform:translate(85%,-43%) rotate(130deg)}
+  52% {transform:translate(145%,15%) rotate(210deg)}
+  70% {transform:translate(92%,-22%) rotate(275deg)}
+  100% {transform:rotate(360deg)}
+}
+

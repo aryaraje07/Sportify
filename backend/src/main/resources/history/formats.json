@@ -1,0 +1,51 @@
+[
+  {
+    "group": "Men-ODI",
+    "start": "1971-01-05",
+    "end": "2020-03-13",
+    "leader": "Sachin Tendulkar",
+    "runs": 18426
+  },
+  {
+    "group": "Men-T20I",
+    "start": "2005-02-17",
+    "end": "2020-03-11",
+    "leader": "Virat Kohli",
+    "runs": 2794
+  },
+  {
+    "group": "Men-Test",
+    "start": "1877-03-15",
+    "end": "2020-02-29",
+    "leader": "Sachin Tendulkar",
+    "runs": 15921
+  },
+  {
+    "group": "Women-ODI",
+    "start": "1973-06-23",
+    "end": "2020-01-30",
+    "leader": "Mithali Raj",
+    "runs": 6888
+  },
+  {
+    "group": "Women-T20I",
+    "start": "2004-08-05",
+    "end": "2020-03-08",
+    "leader": "Suzie Bates",
+    "runs": 3243
+  },
+  {
+    "group": "Women-Test",
+    "start": "1934-12-28",
+    "end": "2019-07-18",
+    "leader": "Jan Brittin",
+    "runs": 1935
+  },
+  {
+    "group": "IPL",
+    "start": "2008-04-18",
+    "end": "2024-05-26",
+    "leader": "Virat Kohli",
+    "runs": 8004
+  }
+]
