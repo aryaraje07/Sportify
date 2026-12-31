@@ -1,6 +1,6 @@
 ﻿import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {parse,search} from '../src/iplQuery.ts'
+import {parse,search,fields} from '../src/iplQuery.ts'
 const data=JSON.parse(readFileSync(new URL('../public/ipl-query.json',import.meta.url)))
 const query=text=>parse(text,data)
 const result=text=>search(data,query(text))
@@ -28,7 +28,7 @@ const chase=query('Highest strike rate while chasing with at least 50 balls betw
 assert.deepEqual([chase.start,chase.end,chase.minimums.balls,chase.conditions[3]],[2010,2019,50,'2'])
 assert.equal(result('most runs in 2008').count,58)
 assert.throws(()=>query('runs in 2027'))
-assert.throws(()=>query('highest average in finals'))
+assert.equal(result('highest average in finals').count,19)
 assert.throws(()=>query('most runs in over 25'))
 assert.throws(()=>query('most runs against unknown team'))
 const lastThree=result('Runs in lasts 3 overs min 100 balls')
@@ -83,4 +83,22 @@ for(const [phrase,name,metric,total] of leaders){
 assert.throws(()=>query('most fifties in powerplay'),/all overs/)
 assert.throws(()=>query('highest score against Bumrah'),/all bowlers/)
 assert.equal(query('most sixes off the opening delivery').opening,true)
+for(const [metric,label] of Object.entries(fields)){
+  assert.equal(query(label).metric,metric,label)
+  const rows=result(label).list
+  assert.ok(rows.length && Number.isFinite(rows[0][metric]) && rows.some(p=>p[metric]>0),label)
+}
+assert.equal(result('most catches').list[0].catches,158)
+assert.equal(result('highest team total').list[0].teamHigh,287)
+assert.equal(result('fastest century').list[0].fast100,30)
+assert.equal(result('highest partnership').list[0].partnership,229)
+assert.equal(result('most player of the match awards').list[0].awards,25)
+assert.equal(result('most runs in playoffs').count,74)
+assert.equal(result('most wickets in finals').count,19)
+const eco=result('best economy min 500 balls bowled').list
+assert.ok(eco.every((p,i)=>p.legal>=500 && p.economy===6*p.conceded/p.legal && (!i||eco[i-1].economy<=p.economy)))
+const kohli=result('Kohli batting average').list[0]
+assert.equal(kohli.average,kohli.runs/kohli.outs)
+assert.equal(kohli.runs,9336)
+assert.throws(()=>query('most catches in last 3 overs'),/complete innings/)
 console.log('IPL query checks passed')

@@ -1,6 +1,7 @@
 """Build a dictionary-encoded IPL index. Each row represents one batter and bowler per over, splitting out the opening delivery."""
 import json
 import sys
+from scorecards import scorecards
 from zipfile import ZipFile
 from collections import Counter, defaultdict
 from ipl_source import rows, labels, names, root
@@ -77,7 +78,9 @@ def add_recent(path):
                         values[5] += ball["runs"]["total"] == 0
                         values[4] += sum(w["kind"] in credited for w in ball.get("wickets", []))
 
-add_recent(sys.argv[1] if len(sys.argv)>1 else root/"ipl.zip")
+path = sys.argv[1] if len(sys.argv)>1 else root/"ipl.zip"
+add_recent(path)
+cards = scorecards(path, matches, label, credited)
 columns={i:sorted({k[i] for k in groups}) for i in (0,1,2,5,7)}
 lookup={i:{s:j for j,s in enumerate(col)} for i,col in columns.items()}
 encoded=[[lookup[i][x] if i in lookup else int(x) for i,x in enumerate(k[:9])]+v+[k[9]] for k,v in groups.items()]
@@ -88,5 +91,5 @@ for row in encoded:
 assert set(openers.values()) == {1}
 counts=Counter(str(m["season"]) for m in matches.values())
 assert counts["2025"] == counts["2026"] == 74
-(public/"ipl-query.json").write_text(json.dumps(dict(columns=columns,counts=counts,rows=encoded),separators=(",",":")),encoding="utf8")
+(public/"ipl-query.json").write_text(json.dumps(dict(columns=columns,counts=counts,rows=encoded,cards=cards),separators=(",",":")),encoding="utf8")
 print(len(groups),len(totals),len(matches),len(counts))

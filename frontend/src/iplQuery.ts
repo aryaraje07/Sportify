@@ -1,9 +1,150 @@
-﻿export type Index = {columns:Record<number,string[]>;counts:Record<string,number>;rows:number[][]}
-export const fields={runs:'Runs',dotsFaced:'Dot balls faced',dots:'Dot balls bowled',fifties:'Fifties',hundreds:'Hundreds',high:'Highest score',innings:'Innings batted',balls:'Balls faced',fours:'Fours',sixes:'Sixes',boundaries:'Boundaries',rate:'Strike rate',wickets:'Wickets'}
+﻿type Role='Pair'|'Batter'|'Bowler'|'Fielder'|'Team'|'Player'
+type Card=[number,number,string,[Role,string,string,string,number,Partial<Record<Metric,number>>][],string]
+export type Index = {cards:Card[];columns:Record<number,string[]>;counts:Record<string,number>;rows:number[][]}
+const additional={
+  fast50:'Fastest fifty (balls)',
+  fast100:'Fastest century (balls)',
+  partnership:'Highest partnership',
+  average:'Batting average',
+  golden:'Golden ducks',
+  ducks:'Ducks',
+  notOuts:'Not outs',
+  outs:'Times out',
+  singles:'Singles',
+  doubles:'Twos',
+  triples:'Threes',
+  nineties:'Nineties',
+  bowlAverage:'Bowling average',
+  bowlRate:'Bowling strike rate',
+  economy:'Economy',
+  legal:'Balls bowled',
+  conceded:'Runs conceded',
+  maidens:'Maidens',
+  noBalls:'No balls',
+  wides:'Wides',
+  bowled:'Bowled wickets',
+  lbw:'LBWs',
+  fiveFors:'Five-wicket hauls',
+  fourFors:'Four-wicket hauls',
+  bestWickets:'Most wickets in an innings',
+  spells:'Innings bowled',
+  catches:'Catches',
+  stumpings:'Stumpings',
+  runOuts:'Run-out involvements',
+  awards:'Player of the match awards',
+  appearances:'Squad appearances',
+  teamHigh:'Highest team total',
+  teamRuns:'Team runs',
+  teamSixes:'Team sixes',
+  teamFours:'Team fours',
+  chases:'Successful chases',
+  extras:'Extras received',
+  tosses:'Toss wins',
+  winRate:'Win percentage',
+  wins:'Wins',
+  losses:'Losses',
+  noResult:'No results',
+  ties:'Regulation ties',
+  played:'Team matches',
+}
+export const fields={...additional,runs:'Runs',dotsFaced:'Dot balls faced',dots:'Dot balls bowled',fifties:'Fifties',hundreds:'Hundreds',high:'Highest score',innings:'Innings batted',balls:'Balls faced',fours:'Fours',sixes:'Sixes',boundaries:'Boundaries',rate:'Strike rate',wickets:'Wickets'}
 export type Metric=keyof typeof fields
 export const metrics=Object.keys(fields) as Metric[]
-export const isBowling=(k:string)=>k==='wickets'||k==='dots'
+const roles:Partial<Record<Metric,Role>>={
+  partnership:'Pair',
+  average:'Batter',
+  golden:'Batter',
+  ducks:'Batter',
+  notOuts:'Batter',
+  outs:'Batter',
+  singles:'Batter',
+  doubles:'Batter',
+  triples:'Batter',
+  nineties:'Batter',
+  bowlAverage:'Bowler',
+  bowlRate:'Bowler',
+  economy:'Bowler',
+  legal:'Bowler',
+  conceded:'Bowler',
+  maidens:'Bowler',
+  noBalls:'Bowler',
+  wides:'Bowler',
+  bowled:'Bowler',
+  lbw:'Bowler',
+  fiveFors:'Bowler',
+  fourFors:'Bowler',
+  bestWickets:'Bowler',
+  spells:'Bowler',
+  catches:'Fielder',
+  stumpings:'Fielder',
+  runOuts:'Fielder',
+  awards:'Player',
+  appearances:'Player',
+  teamHigh:'Team',
+  teamRuns:'Team',
+  teamSixes:'Team',
+  teamFours:'Team',
+  chases:'Team',
+  extras:'Team',
+  tosses:'Team',
+  winRate:'Team',
+  wins:'Team',
+  losses:'Team',
+  noResult:'Team',
+  ties:'Team',
+  played:'Team',
+  wickets:'Bowler',dots:'Bowler'
+}
+export const roleOf=(k:Metric):Role=>roles[k]??'Batter'
+export const isBowling=(k:Metric)=>roleOf(k)==='Bowler'||roleOf(k)==='Fielder'
+export const fullCard=(q:Query)=>[q.metric,...Object.keys(q.minimums).filter(k=>q.minimums[k as Metric]!==undefined)].some(k=>k in additional)
+export const lowFirst=['fast50','fast100','economy','bowlAverage','bowlRate']
+
 const terms:Record<Metric,string>={
+  fast50:'fastest (?:50|half century|fifty)(?: balls)?',
+  fast100:'fastest (?:100|hundred|century)(?: balls)?',
+  partnership:'(?:highest |biggest )?partnerships?',
+  average:'(?:batting )?(?:average|avg)',
+  golden:'golden ducks?',
+  ducks:'ducks?',
+  notOuts:'not outs?|unbeaten innings',
+  outs:'times out',
+  singles:'singles?',
+  doubles:'twos|doubles',
+  triples:'threes|triples',
+  nineties:'nineties|90s',
+  bowlAverage:'bowling (?:average|avg)',
+  bowlRate:'bowling (?:strike rate|sr)',
+  economy:'economy(?: rate)?|econ',
+  legal:'(?:legal )?balls bowled|legal balls|deliveries bowled',
+  conceded:'runs (?:conceded|given away)',
+  maidens:'maidens?(?: overs?)?',
+  noBalls:'no ?balls?',
+  wides:'wides?',
+  bowled:'bowled wickets?|wickets? bowled',
+  lbw:'lbws?(?: wickets?)?',
+  fiveFors:'(?:five|5) wickets? hauls?|fifers|five fors?',
+  fourFors:'(?:four|4) wickets? hauls?|four fors?',
+  bestWickets:'(?:most )?wickets in (?:an?|one|a single) innings',
+  spells:'innings bowled',
+  catches:'catch(?:es)?',
+  stumpings:'stumpings?',
+  runOuts:'run ?outs?(?: involvements?)?',
+  awards:'(?:player|man) of the match(?: awards?)?|potm|motm',
+  appearances:'(?:squad )?appearances|matches played',
+  teamHigh:'highest team (?:score|total)s?|highest totals?',
+  teamRuns:'team runs',
+  teamSixes:'team sixes',
+  teamFours:'team fours',
+  chases:'successfulchases',
+  extras:'extras(?: received)?',
+  tosses:'toss(?:es)? (?:wins|won)|tosses',
+  winRate:'win (?:rate|percentage|percent)',
+  wins:'wins?|matches won',
+  losses:'losses|matches lost',
+  noResult:'no results?',
+  ties:'tied matches|(?:regulation )?ties',
+  played:'team matches',
   runs:'run tally|runs?',
   dotsFaced:'dot ?balls? faced|dots? faced|faced (?:the )?(?:most )?dot ?balls?',
   dots:'dot ?balls?(?: bowled)?|dots?',
@@ -21,7 +162,7 @@ const terms:Record<Metric,string>={
 export const filters:Record<number,string>={0:'Batter',1:'Batting team',2:'Bowling team',3:'Innings',5:'Venue',7:'Bowler'}
 export function defaults(data:Index){
   const years=Object.keys(data.counts).map(Number)
-  return {start:Math.min(...years),end:Math.max(...years),from:1,to:20,minimums:{} as Partial<Record<Metric,number>>,top:0,opening:false,byOpponent:false,metric:'runs' as Metric,conditions:{} as Record<number,string>}
+  return {start:Math.min(...years),end:Math.max(...years),from:1,to:20,minimums:{} as Partial<Record<Metric,number>>,stage:'',ascending:false,top:0,opening:false,byOpponent:false,metric:'runs' as Metric,conditions:{} as Record<number,string>}
 }
 export type Query=ReturnType<typeof defaults>
 export const aliases:Record<string,string[]>={
@@ -42,7 +183,7 @@ const normalize=(s:string)=>s.toLowerCase().replace(/[’']s\b/g,'').replace(/[^
 export function parse(text:string,data:Index){
   const q=defaults(data)
   const fail=(reason:string):never=>{throw Error(reason)}
-  let s=' '+text.toLowerCase().replace(/half-centur/g,'half centur').replace(/dot-ball/g,'dot ball').replace(/\bsixex\b/g,'sixes').replace(/\bhot\b/g,'hit').replace(/\b(?:no|number)\.?\s+of\b/g,' ').replace(/strike-rate/g,'strike rate').replace(/(\d),(?=\d{3}\b)/g,'$1').replace(/[():]/g,' ').replace(/[–—-]/g,' to ').replace(/(\d+)\+/g,'minimum $1').replace(/[?.,!]/g,' ').replace(/(\d+)(st|nd|rd|th)\b/g,'$1').replace(/\s+/g,' ').trim()+' '
+  let s=' '+text.toLowerCase().replace(/(five|four|4|5)-wicket/g,'$1 wicket').replace(/run-out/g,'run out').replace(/no-ball/g,'no ball').replace(/not-out/g,'not out').replace(/win %/g,'win percentage').replace(/half-centur/g,'half centur').replace(/dot-ball/g,'dot ball').replace(/\bsixex\b/g,'sixes').replace(/\bhot\b/g,'hit').replace(/\b(?:no|number)\.?\s+of\b/g,' ').replace(/strike-rate/g,'strike rate').replace(/(\d),(?=\d{3}\b)/g,'$1').replace(/[():]/g,' ').replace(/[–—-]/g,' to ').replace(/(\d+)\+/g,'minimum $1').replace(/[?.,!]/g,' ').replace(/(\d+)(st|nd|rd|th)\b/g,'$1').replace(/\s+/g,' ').trim()+' '
   function take(re:RegExp){
     const match=s.match(re)
     if(match)s=s.replace(re,' ').replace(/\s+/g,' ')
@@ -50,6 +191,9 @@ export function parse(text:string,data:Index){
   }
   if(/\b(?:a single|a|one|single) season\b/.test(s))fail('Choose a specific year. This search combines the selected seasons.')
   s=s.replace(/\b(?:vs\.?|versus)\s+/g,'against ')
+  if(take(/\b(?:playoffs?|knockouts?)\b/))q.stage='Playoffs'
+  else if(take(/\bfinals?\b(?! (?:\w+ )?overs?\b)/))q.stage='Final'
+  s=s.replace(/\bsuccessful (?:run )?chases?\b/g,'successfulchases')
   q.opening=!!take(/\b(?:(?:on|off|from|in) )?(?:the )?(?:first|1|opening) (?:ball|delivery)(?: (?:of|in) (?:the |an |each )?innings?)?\b/)
   q.byOpponent=!!take(/\bagainst (?:a |any |one |a single |the same )?team\b/)
   if(/\b(?:batter|batsman|batters|batsmen)\b/.test(s))s=s.replace(/\bdot balls?\b(?! faced)/,'dot balls faced')
@@ -97,11 +241,19 @@ export function parse(text:string,data:Index){
   if(q.from<1||q.to>20||q.from>q.to)fail('Use overs 1 through 20 in ascending order.')
   if(take(/\b(chasing|chases?|batting second|2 innings?)\b/))q.conditions[3]='2'
   else if(take(/\b(batting first|1 innings?)\b/))q.conditions[3]='1'
-  const requested=metrics.find(metric=>take(new RegExp('\\b(?:'+terms[metric]+')\\b')))
+  if(/\b(?:economy|bowling (?:average|strike rate|sr))\b/.test(s)&&q.minimums.balls){
+    q.minimums.legal=q.minimums.balls
+    delete q.minimums.balls
+  }
+  s=s.replace(/\bdot balls? bowled\b/g,'dots')
+  const priority=[...metrics].sort((a,b)=>Number(['average','balls'].includes(a))-Number(['average','balls'].includes(b)))
+  const requested=priority.find(metric=>take(new RegExp('\\b(?:'+terms[metric]+')\\b')))
   q.metric=requested??fail('Choose a statistic from Rank by in the filters.')
+  const role=roleOf(q.metric)
+  q.ascending=!!take(/\b(?:lowest|fewest|least)\b/) || (lowFirst.includes(q.metric)&&!/\bhighest\b/.test(s))
   const bowling=isBowling(q.metric)
-  if(metrics.some(k=>q.minimums[k]!==undefined && isBowling(k)!==bowling))
-    fail(bowling?'Minimum runs and other batting filters apply to batting only.':'Minimum wickets applies to bowling only.')
+  if(metrics.some(k=>q.minimums[k]!==undefined && roleOf(k)!==role))
+    fail(bowling?'Minimum runs and other batting filters apply to batting only.':'Choose minimums for the same category as the ranking.')
   if(q.opening&&q.from>1)fail('The opening delivery is in over 1.')
   function condition(k:number,value:string){
     if(q.conditions[k])fail('Use one '+filters[k].toLowerCase()+' per question.')
@@ -117,12 +269,22 @@ export function parse(text:string,data:Index){
     const match=take(new RegExp('\\b(?:(against|vs|versus) )?'+name+'\\b'))
     if(match)condition(Boolean(match[1])!==bowling?2:1,team)
   }
-  for(const name of [...data.columns[0],...data.columns[7]].sort((a,b)=>b.length-a.length)){
+  const people=(role==='Fielder'||role==='Player')?new Set(data.cards.flatMap(c=>c[3].filter(r=>r[0]===role).map(r=>r[1]))):new Set<string>()
+  for(const name of [...people,...data.columns[0],...data.columns[7]].sort((a,b)=>b.length-a.length)){
     const key=normalize(name)
     if(key.length<3||!s.includes(' '+key+' '))continue
     const match=take(new RegExp('\\b(?:(against|vs|versus|off|by) )?'+key+'\\b'))
     if(!match)continue
-    const bowler=bowling?match[1]==='by'||q.metric==='dots'&&!match[1]||/\b(?:wickets?|wkts?)\b/i.test(text)&&!match[1]:!!match[1]&&match[1]!=='by'
+    if(role==='Fielder'||role==='Player'){
+      if(!people.has(name)||match[1]==='against')fail('Choose a recorded player in this category.')
+      condition(9,name)
+      continue
+    }
+    if(role==='Pair'){
+      condition(9,name)
+      continue
+    }
+    const bowler=bowling?fullCard(q)&&!match[1]||match[1]==='by'||q.metric==='dots'&&!match[1]||/\b(?:wickets?|wkts?)\b/i.test(text)&&!match[1]:!!match[1]&&match[1]!=='by'
     const k=bowler?7:0
     if(!data.columns[k].includes(name))fail('Select the player from the batter or bowler filter.')
     condition(k,name)
@@ -134,19 +296,92 @@ export function parse(text:string,data:Index){
     if(matches.length===1)condition(5,matches[0])
     else s+=' '+venue[1]
   }
-  const unknown=s.split(' ').filter(w=>w&&!('bowled best top batters batsmen bowlers facing faced which who what how many did does has have had is was are scored scores score made hit hits took taken the most highest leading total ipl indian premier league batsman batter player players bowler in of for by all seasons season across from between to and during while with show me give get list times matches throughout history records record tell please find').split(' ').includes(w))
+  const unknown=s.split(' ').filter(w=>w&&!('team teams fielder fielders wicketkeeper wicketkeepers bowling batting bowled best top batters batsmen bowlers facing faced which who what how many did does has have had is was are scored scores score made hit hits took taken the most highest leading total ipl indian premier league batsman batter player players bowler in of for by all seasons season across from between to and during while with show me give get list times matches throughout history records record tell please find').split(' ').includes(w))
   if(unknown.length)fail('Could not match “'+unknown.join(' ')+'”. Try the listed names or use the filters below.')
   return q
 }
 
 export function validationError(q:Query){
+  if(fullCard(q)){
+    const role=roleOf(q.metric)
+    if(q.opening||q.from!==1||q.to!==20)return 'This statistic requires complete innings. Choose all overs.'
+    if((q.conditions[7]&&role!=='Bowler')||(q.conditions[0]&&role!=='Batter'))return 'This statistic cannot be split by individual opponent. Choose a team.'
+    if(q.conditions[3]&&(role==='Player'||role==='Team'))return 'Match records require both innings.'
+  }
   const partial=q.opening||q.from!==1||q.to!==20||q.conditions[7]
   if(partial&&(['fifties','hundreds','high'] as Metric[]).some(k=>q.metric===k||q.minimums[k]!==undefined))
     return 'Innings scores and milestones require all overs and all bowlers. You can filter by opposing team.'
   return ''
 }
 
+function blank(name:string){
+  return Object.assign(Object.fromEntries(metrics.map(k=>[k,0])) as Record<Metric,number|null>,
+    {name,teams:new Set<string>(),matches:new Set<number>()})
+}
+type RecordRow=ReturnType<typeof blank>
+function finish(rows:RecordRow[],q:Query,count:number){
+  const requirements=metrics.filter(k=>q.minimums[k]!==undefined)
+  const list=rows.filter(p=>p[q.metric]!==null&&requirements.every(k=>(p[k]??-1)>=q.minimums[k]!))
+  list.sort((a,b)=>{
+    const x=a[q.metric],y=b[q.metric]
+    if(x===null||y===null)return Number(x===null)-Number(y===null)
+    return (q.ascending?x-y:y-x)||a.name.localeCompare(b.name)
+  })
+  return {list:q.top?list.slice(0,q.top):list,count}
+}
+
+function scoreSearch(data:Index,q:Query){
+  const role=roleOf(q.metric)
+  const rows=new Map<string,RecordRow>()
+  const matches=new Set<number>()
+  const own=isBowling(q.metric)?2:1
+  function accepts(k:number,v:string){
+    const target=q.conditions[k]
+    return !target||(aliases[target]??[target]).includes(v)
+  }
+  for(const [mid,year,venue,entries,stage] of data.cards){
+    if(!inStage(stage,q.stage))continue
+    if(year<q.start||year>q.end||!accepts(5,venue))continue
+    for(const [kind,player,team,opponent,inning,stats] of entries){
+      if(kind!==role||!accepts(own,team)||!accepts(3-own,opponent)||!accepts(3,String(inning)))continue
+      if(role==='Pair'&&q.conditions[9]&&!player.split(' & ').includes(q.conditions[9]))continue
+      if((role!=='Pair'&&!accepts(9,player))||!accepts(0,player)||!accepts(7,player))continue
+      const name=(role==='Team'?club(player):player)+(q.byOpponent?' vs '+club(opponent):'')
+      if(!rows.has(name))rows.set(name,blank(name))
+      const p=rows.get(name)!
+      p.teams.add(team);p.matches.add(mid);matches.add(mid)
+      for(const [field,n] of Object.entries(stats)){
+        if(!(field in fields))continue
+        const k=field as Metric
+        if(k==='fast50'||k==='fast100'){
+          p[k]=Math.min(p[k]||Infinity,n)
+          continue
+        }
+        p[k]=['partnership','teamHigh','high','bestWickets'].includes(k)?Math.max(p[k]!,n):p[k]!+n
+      }
+    }
+  }
+  for(const p of rows.values()){
+    p.fast50=p.fast50||null
+    p.fast100=p.fast100||null
+    p.average=p.outs?p.runs!/p.outs:null
+    p.rate=p.balls?100*p.runs!/p.balls:null
+    p.bowlRate=p.wickets?p.legal!/p.wickets:null
+    p.bowlAverage=p.wickets?p.conceded!/p.wickets:null
+    p.economy=p.legal?6*p.conceded!/p.legal:null
+    p.winRate=p.played?100*p.wins!/p.played:null
+  }
+  return finish([...rows.values()],q,matches.size)
+}
+
+function club(team:string){
+  return team==='Royal Challengers Bangalore'?'Royal Challengers Bengaluru':team
+}
+function inStage(stage:string,requested:string){
+  return !requested||(requested==='Playoffs'?!!stage:stage===requested)
+}
 export function search(data:Index,q:Query){
+  if(fullCard(q))return scoreSearch(data,q)
   const bowling=isBowling(q.metric)
   const index=bowling?7:0
   const team=bowling?2:1
@@ -155,15 +390,17 @@ export function search(data:Index,q:Query){
     const allowed=k===3?[+value]:(aliases[value]??[value]).map(v=>data.columns[k].indexOf(v))
     return (row:number[])=>allowed.includes(row[k])
   })
-  const totals=new Map<string,{name:string;scores:Map<number,number>;fifties:number;hundreds:number;high:number;innings:number;dots:number;dotsFaced:number;teams:Set<string>;matches:Set<number>;runs:number;balls:number;fours:number;sixes:number;boundaries:number;wickets:number;rate:number|null}>()
+  const totals=new Map<string,RecordRow & {name:string;scores:Map<number,number>;fifties:number;hundreds:number;high:number;innings:number;dots:number;dotsFaced:number;teams:Set<string>;matches:Set<number>;runs:number;balls:number;fours:number;sixes:number;boundaries:number;wickets:number;rate:number|null}>()
   const matches=new Set<number>()
+  const stages=q.stage?new Set(data.cards.filter(c=>inStage(c[4],q.stage)).map(c=>c[0])):null
   for(const r of data.rows){
+    if(stages&&!stages.has(r[8]))continue
     if(r[6]<q.start||r[6]>q.end||r[4]<q.from||r[4]>q.to||!tests.every(t=>t(r)))continue
     if(q.opening&&!r[15])continue
     const opponent=data.columns[bowling?1:2][r[bowling?1:2]]
-    const against=q.byOpponent?' vs '+(opponent==='Royal Challengers Bangalore'?'Royal Challengers Bengaluru':opponent):''
+    const against=q.byOpponent?' vs '+club(opponent):''
     const id=r[index]+against
-    if(!totals.has(id))totals.set(id,{name:data.columns[index][r[index]]+against,scores:new Map(),fifties:0,hundreds:0,high:0,innings:0,dots:0,dotsFaced:0,teams:new Set(),matches:new Set(),runs:0,balls:0,fours:0,sixes:0,boundaries:0,wickets:0,rate:null})
+    if(!totals.has(id))totals.set(id,{...blank(''),name:data.columns[index][r[index]]+against,scores:new Map(),fifties:0,hundreds:0,high:0,innings:0,dots:0,dotsFaced:0,teams:new Set(),matches:new Set(),runs:0,balls:0,fours:0,sixes:0,boundaries:0,wickets:0,rate:null})
     const p=totals.get(id)!
     p.teams.add(data.columns[team][r[team]])
     p.matches.add(r[8]);matches.add(r[8])
@@ -174,8 +411,7 @@ export function search(data:Index,q:Query){
     }
     p.runs+=r[9];p.balls+=r[10];p.fours+=r[11];p.sixes+=r[12];p.wickets+=r[13];p.boundaries+=r[11]+r[12]
   }
-  const requirements=metrics.filter(k=>q.minimums[k]!==undefined)
-  const list=[...totals.values()].filter(p=>{
+  for(const p of totals.values()){
     p.innings=p.scores.size
     for(const score of p.scores.values()){
       p.high=Math.max(p.high,score)
@@ -183,10 +419,6 @@ export function search(data:Index,q:Query){
       else if(score>=50)p.fifties++
     }
     p.rate=p.balls?100*p.runs/p.balls:null
-    return requirements.every(k=>(p[k]??-1)>=q.minimums[k]!)
-  })
-  list.sort((a,b)=>(b[q.metric]??-1)-(a[q.metric]??-1)||a.name.localeCompare(b.name))
-  return {list:q.top?list.slice(0,q.top):list,count:matches.size}
+  }
+  return finish([...totals.values()],q,matches.size)
 }
-
-
