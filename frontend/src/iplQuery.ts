@@ -57,7 +57,7 @@ export function parse(text:string,data:Index){
   else if(take(/\bdeath overs?\b/))q.from=16
   else if(take(/\bmiddle overs?\b/)){q.from=7;q.to=15}
   else{
-    const tail=take(/\b(last|final|first) (?:(\d+) )?overs?\b/)
+    const tail=take(/\b(lasts?|final|first) (?:(\d+) )?overs?\b/)
     const single=tail?null:take(/\b(?:over (\d+)|(\d+) over)\b/)
     if(tail){
       const n=Number(tail[2]??1)
