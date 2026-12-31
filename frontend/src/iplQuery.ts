@@ -1,10 +1,20 @@
 ﻿export type Index = {columns:Record<number,string[]>;counts:Record<string,number>;rows:number[][]}
-export const fields={runs:'Runs',balls:'Balls faced',fours:'Fours',sixes:'Sixes',rate:'Strike rate',wickets:'Wickets'}
+export const fields={runs:'Runs',balls:'Balls faced',fours:'Fours',sixes:'Sixes',boundaries:'Boundaries',rate:'Strike rate',wickets:'Wickets'}
 export type Metric=keyof typeof fields
+export const metrics=Object.keys(fields) as Metric[]
+const terms:Record<Metric,string>={
+  runs:'run tally|runs?',
+  balls:'balls?(?: faced)?|deliveries faced',
+  fours:'fours?|4s',
+  sixes:'six(?:es)?|6s',
+  boundaries:'boundar(?:y|ies)',
+  rate:'(?:batting )?(?:strike ?rates?|sr)',
+  wickets:'wickets?|wkts?|dismissed|dismissals?|got out'
+}
 export const filters:Record<number,string>={0:'Batter',1:'Batting team',2:'Bowling team',3:'Innings',5:'Venue',7:'Bowler'}
 export function defaults(data:Index){
   const years=Object.keys(data.counts).map(Number)
-  return {start:Math.min(...years),end:Math.max(...years),from:1,to:20,min:0,minRuns:0,metric:'runs' as Metric,conditions:{} as Record<number,string>}
+  return {start:Math.min(...years),end:Math.max(...years),from:1,to:20,minimums:{} as Partial<Record<Metric,number>>,top:0,metric:'runs' as Metric,conditions:{} as Record<number,string>}
 }
 export type Query=ReturnType<typeof defaults>
 export const aliases:Record<string,string[]>={
@@ -25,7 +35,7 @@ const normalize=(s:string)=>s.toLowerCase().replace(/[’']s\b/g,'').replace(/[^
 export function parse(text:string,data:Index){
   const q=defaults(data)
   const fail=(reason:string):never=>{throw Error(reason)}
-  let s=' '+text.toLowerCase().replace(/[–—-]/g,' to ').replace(/(\d+)\+/g,'minimum $1').replace(/[?.,!]/g,' ').replace(/(\d+)(st|nd|rd|th)\b/g,'$1').replace(/\s+/g,' ').trim()+' '
+  let s=' '+text.toLowerCase().replace(/strike-rate/g,'strike rate').replace(/(\d),(?=\d{3}\b)/g,'$1').replace(/[():]/g,' ').replace(/[–—-]/g,' to ').replace(/(\d+)\+/g,'minimum $1').replace(/[?.,!]/g,' ').replace(/(\d+)(st|nd|rd|th)\b/g,'$1').replace(/\s+/g,' ').trim()+' '
   function take(re:RegExp){
     const match=s.match(re)
     if(match)s=s.replace(re,' ').replace(/\s+/g,' ')
@@ -34,10 +44,19 @@ export function parse(text:string,data:Index){
   if(/\b(?:a single|a|one|single) season\b/.test(s))fail('Choose a specific year. This search combines the selected seasons.')
   s=s.replace(/\b(?:vs\.?|versus)\s+/g,'against ')
   // Read thresholds before seasons so four-digit run totals aren't treated as years.
-  const runs=take(/\b(?:minimum of|minimum|min|at least) (\d+) runs?\b/)
-  if(runs)q.minRuns=+runs[1]
-  const minimum=take(/\b(?:minimum of|minimum|min|at least) (\d+) balls?(?: faced)?\b/)
-  if(minimum)q.min=+minimum[1]
+  s=s.replace(/\b(?:atleast|min of|minimum of|no fewer than)\b/g,'minimum')
+    .replace(/\b(?:ovrs?|ovs)\b/g,'overs').replace(/\b(?:lasts|finals|firsts) (?=(?:\w+ )?overs?\b)/g,x=>x.slice(0,-2)+' ')
+    .replace(/\b(?:min|minimum|at least) minimum /g,'minimum ')
+  const top=take(/\btop (\d+)\b/)
+  if(top){
+    q.top=Number(top[1])
+    if(!q.top)fail('Choose a positive number of results.')
+  }
+  for(const metric of metrics){
+    const unit='(?:'+terms[metric]+')'
+    const minimum=take(new RegExp('\\b(?:minimum|min|at least) (?:(\\d+) '+unit+'|'+unit+' (?:of )?(\\d+))\\b'))
+    if(minimum)q.minimums[metric]=Number(minimum[1]??minimum[2])
+  }
   const range=take(/\b(\d{4}) (?:to|and|through) (\d{4})\b/)
   if(range){q.start=+range[1];q.end=+range[2]}
   else{
@@ -57,7 +76,7 @@ export function parse(text:string,data:Index){
   else if(take(/\bdeath overs?\b/))q.from=16
   else if(take(/\bmiddle overs?\b/)){q.from=7;q.to=15}
   else{
-    const tail=take(/\b(lasts?|final|first) (?:(\d+) )?overs?\b/)
+    const tail=take(/\b(last|final|first) (?:(\d+) )?overs?\b/)
     const single=tail?null:take(/\b(?:over (\d+)|(\d+) over)\b/)
     if(tail){
       const n=Number(tail[2]??1)
@@ -68,15 +87,11 @@ export function parse(text:string,data:Index){
   if(q.from<1||q.to>20||q.from>q.to)fail('Use overs 1 through 20 in ascending order.')
   if(take(/\b(chasing|chases?|batting second|2 innings?)\b/))q.conditions[3]='2'
   else if(take(/\b(batting first|1 innings?)\b/))q.conditions[3]='1'
-  if(take(/\b(wickets?|dismissed|dismissals?|got out)\b/))q.metric='wickets'
-  else if(take(/\b(strike ?rate|sr)\b/))q.metric='rate'
-  else if(take(/\b(six(?:es)?|6s)\b/))q.metric='sixes'
-  else if(take(/\b(fours?|4s)\b/))q.metric='fours'
-  else if(take(/\bballs?(?: faced)?\b/))q.metric='balls'
-  else if(!take(/\bruns?\b/))fail('Ask for runs, balls faced, fours, sixes, batting strike rate or wickets.')
+  const requested=metrics.find(metric=>take(new RegExp('\\b(?:'+terms[metric]+')\\b')))
+  q.metric=requested??fail('Ask for runs, balls faced, fours, sixes, boundaries, batting strike rate or wickets.')
   const bowling=q.metric==='wickets'
-  if(bowling&&q.minRuns)fail('Minimum runs applies to batting only.')
-  if(bowling&&q.min)fail('Minimum balls faced applies to batting only.')
+  if(metrics.some(k=>q.minimums[k]!==undefined && (k==='wickets')!==bowling))
+    fail(bowling?'Minimum runs and other batting filters apply to batting only.':'Minimum wickets applies to bowling only.')
   function condition(k:number,value:string){
     if(q.conditions[k])fail('Use one '+filters[k].toLowerCase()+' per question.')
     q.conditions[k]=value
@@ -96,7 +111,7 @@ export function parse(text:string,data:Index){
     if(key.length<3||!s.includes(' '+key+' '))continue
     const match=take(new RegExp('\\b(?:(against|vs|versus|off|by) )?'+key+'\\b'))
     if(!match)continue
-    const bowler=bowling?match[1]==='by'||/\bwickets?\b/i.test(text)&&!match[1]:!!match[1]&&match[1]!=='by'
+    const bowler=bowling?match[1]==='by'||/\b(?:wickets?|wkts?)\b/i.test(text)&&!match[1]:!!match[1]&&match[1]!=='by'
     const k=bowler?7:0
     if(!data.columns[k].includes(name))fail('Select the player from the batter or bowler filter.')
     condition(k,name)
@@ -107,7 +122,7 @@ export function parse(text:string,data:Index){
     if(matches.length===1)condition(5,matches[0])
     else s+=' '+venue[1]
   }
-  const unknown=s.split(' ').filter(w=>w&&!('who which what how many did does has have had is was are scored scores score made hit hits took taken the most highest leading total ipl indian premier league batsman batter player players bowler in of for by all seasons season across from between to and during while with show me give get list times matches throughout history records record tell please find').split(' ').includes(w))
+  const unknown=s.split(' ').filter(w=>w&&!('best top batters batsmen bowlers facing faced which who what how many did does has have had is was are scored scores score made hit hits took taken the most highest leading total ipl indian premier league batsman batter player players bowler in of for by all seasons season across from between to and during while with show me give get list times matches throughout history records record tell please find').split(' ').includes(w))
   if(unknown.length)fail('Could not match “'+unknown.join(' ')+'”. Try the listed names or use the filters below.')
   return q
 }
@@ -121,21 +136,24 @@ export function search(data:Index,q:Query){
     const allowed=k===3?[+value]:(aliases[value]??[value]).map(v=>data.columns[k].indexOf(v))
     return (row:number[])=>allowed.includes(row[k])
   })
-  const totals=new Map<number,{name:string;teams:Set<string>;matches:Set<number>;runs:number;balls:number;fours:number;sixes:number;wickets:number;rate:number|null}>()
+  const totals=new Map<number,{name:string;teams:Set<string>;matches:Set<number>;runs:number;balls:number;fours:number;sixes:number;boundaries:number;wickets:number;rate:number|null}>()
   const matches=new Set<number>()
   for(const r of data.rows){
     if(r[6]<q.start||r[6]>q.end||r[4]<q.from||r[4]>q.to||!tests.every(t=>t(r)))continue
     const id=r[index]
-    if(!totals.has(id))totals.set(id,{name:data.columns[index][id],teams:new Set(),matches:new Set(),runs:0,balls:0,fours:0,sixes:0,wickets:0,rate:null})
+    if(!totals.has(id))totals.set(id,{name:data.columns[index][id],teams:new Set(),matches:new Set(),runs:0,balls:0,fours:0,sixes:0,boundaries:0,wickets:0,rate:null})
     const p=totals.get(id)!
     p.teams.add(data.columns[team][r[team]])
     p.matches.add(r[8]);matches.add(r[8])
-    p.runs+=r[9];p.balls+=r[10];p.fours+=r[11];p.sixes+=r[12];p.wickets+=r[13]
+    p.runs+=r[9];p.balls+=r[10];p.fours+=r[11];p.sixes+=r[12];p.wickets+=r[13];p.boundaries+=r[11]+r[12]
   }
-  const list=[...totals.values()].filter(p=>p.balls>=q.min&&p.runs>=q.minRuns)
-  for(const p of list)p.rate=p.balls?100*p.runs/p.balls:null
+  const requirements=metrics.filter(k=>q.minimums[k]!==undefined)
+  const list=[...totals.values()].filter(p=>{
+    p.rate=p.balls?100*p.runs/p.balls:null
+    return requirements.every(k=>(p[k]??-1)>=q.minimums[k]!)
+  })
   list.sort((a,b)=>(b[q.metric]??-1)-(a[q.metric]??-1)||a.name.localeCompare(b.name))
-  return {list,count:matches.size}
+  return {list:q.top?list.slice(0,q.top):list,count:matches.size}
 }
 
 
