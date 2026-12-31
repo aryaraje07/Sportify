@@ -34,7 +34,7 @@ function Builder({data}:{data:Index}){
     (fullCard(q)||!fullCard({...q,metric:k}))&&!validationError({...q,metric:k}))]
   function rankBy(metric:Metric){
     const same=roleOf(metric)===role
-    apply({...q,metric,...(fullCard({...q,metric})?{opening:false,from:1,to:20}:{}),ascending:lowFirst.includes(metric),
+    apply({...q,metric,...(fullCard({...q,metric})?{opening:false,firstFaced:false,from:1,to:20}:{}),ascending:lowFirst.includes(metric),
       conditions:same?q.conditions:{},minimums:same?q.minimums:{}})
   }
   function apply(next:Query,asked=false){
@@ -91,8 +91,8 @@ function Builder({data}:{data:Index}){
           {(k==='3'?['1','2']:data.columns[+k]).map(v=><option key={v} value={v}>{label(+k,v)}</option>)}
           {(k==='1'||k==='2')&&Object.keys(aliases).map(v=><option key={v} value={v}>{v.toUpperCase()}</option>)}
         </select></label>)}
-      {!fullCard(q)&&<label>Delivery<select value={q.opening?'first':'all'} onChange={e=>apply({...q,opening:e.target.value==='first',from:1,to:20})}>
-        <option value="all">Selected overs</option><option value="first">First ball of innings</option></select></label>}
+      {!fullCard(q)&&<label>Delivery<select value={q.opening?'first':q.firstFaced?'batter':'all'} onChange={e=>apply({...q,opening:e.target.value==='first',firstFaced:e.target.value==='batter',from:1,to:20})}>
+        <option value="all">Selected overs</option><option value="first">Team opening delivery</option><option value="batter">First ball each batter faced</option></select></label>}
       <label>Group by<select value={q.byOpponent?'pair':'player'} onChange={e=>apply({...q,byOpponent:e.target.value==='pair'})}>
         <option value="player">Player</option><option value="pair">Player and opponent</option></select></label>
       {!fullCard(q)&&!q.opening&&<><SportRange sport="cricket" label="First over" min={1} max={20} value={q.from}
@@ -106,7 +106,15 @@ function Builder({data}:{data:Index}){
       {!active&&<button onClick={()=>apply(q)}>Show results</button>}
     </div>}
     {result&&<>
-      <div className="summary-line">{[fields[q.metric],...(q.stage?[q.stage]:[]),q.start===q.end?q.start:q.start+'–'+q.end,...(q.byOpponent?['By opponent']:[]),fullCard(q)?'Scorecards':q.opening?'Opening delivery':'Overs '+q.from+'–'+q.to,
+      {(q.opening||q.firstFaced)&&<fieldset className="my-4">
+        <legend>Which first ball?</legend>
+        <div className="flex flex-wrap gap-2 my-2">
+          <button aria-pressed={q.opening} onClick={()=>apply({...q,opening:true,firstFaced:false,from:1,to:20})}>{q.opening?'\u2713 ':''}Team opening delivery</button>
+          <button aria-pressed={q.firstFaced} onClick={()=>apply({...q,opening:false,firstFaced:true})}>{q.firstFaced?'\u2713 ':''}First ball each batter faced</button>
+        </div>
+        <p>{q.opening?'One opening delivery per team innings, including a wide or no-ball.':'The first delivery each batter faced in the innings, even if they came in later. Wides are skipped. No-balls count.'}</p>
+      </fieldset>}
+      <div className="summary-line">{[fields[q.metric],...(q.stage?[q.stage]:[]),q.start===q.end?q.start:q.start+'–'+q.end,...(q.byOpponent?['By opponent']:[]),fullCard(q)?'Scorecards':q.opening?'Team opening delivery':'Overs '+q.from+'–'+q.to,
         ...Object.entries(q.conditions).filter(([,v])=>v).map(([k,v])=>(filters[+k]??role)+': '+label(+k,v)),...metrics.filter(k=>q.minimums[k]!==undefined).map(k=>q.minimums[k]+'+ '+fields[k].toLowerCase()),...(q.yearly?['Top '+(q.top||1)+' per season']:q.top?['Top '+q.top]:[])].map(x=><span key={x}>{x}</span>)}</div>
       <div role="status">{leader&&leader[q.metric]!==null?<>{q.yearly?<h3>{fields[q.metric]} by season - {new Set(result.list.map(p=>p.year)).size} seasons with qualifying results</h3>:<h3>{leader.name}{ties>1?' + '+(ties-1)+' tied':''} · {value(leader[q.metric],q.metric)} {fields[q.metric].toLowerCase()}</h3>}
         {result.list.length} {q.yearly?'ranked entries':q.byOpponent?'matchups':role.toLowerCase()+'s'} · {result.count} matches with matching deliveries before qualification</>:'No qualifying records. Try adjusting the filters.'}</div>
@@ -122,7 +130,7 @@ function Builder({data}:{data:Index}){
     <details><summary>How search works & data coverage</summary>
       <p>Search matches supported English phrases and archive names. Use filters for initials and venues. Seasons are combined by default. Add "every year" to rank each season separately. Each season shows first place including ties unless you ask for more ranks. Powerplay means overs 1–6, middle 7–15 and death 16–20. Last over means over 20, even in shortened games. Chasing means the second innings.</p>
       <p>Scorecard stats use whole innings or matches. Economy uses six legal balls per over. Bowling average and bowling strike rate use credited wickets. Batting average divides runs by dismissals. Undefined rates appear last. Win percentage includes all matches with deliveries. Team names follow the scorecards, combining Bangalore and Bengaluru for RCB. Playoffs include all postseason stages. Partnerships use runs while a pair is at the crease. Fielding records count named involvements, including shared run-outs. Squad appearances use the listed players. Regulation ties also count when a super over decided the winner.</p>
-      <p>Fifties are scores of 50 to 99. Hundreds include every score of 100 or more. Innings batted counts appearances on strike. First ball means the first recorded delivery, including a wide or no-ball. Dot balls score zero team runs and default to bowlers. Ask for dot balls faced to rank batters. Use "against a team" to compare player and opponent pairs.</p>
+      <p>Fifties are scores of 50 to 99. Hundreds include every score of 100 or more. Innings batted counts appearances on strike. First ball defaults to the team opening delivery. Ask for the first ball of his innings to count each batter separately. Dot balls score zero team runs and default to bowlers. Ask for dot balls faced to rank batters. Use "against a team" to compare player and opponent pairs.</p>
       <p>Boundaries combine fours and sixes. Super overs excluded. Balls exclude wides. Strike rate is 100 × runs / balls before rounding. Wickets exclude run-outs and other non-bowler dismissals. Fours and sixes use batter runs per delivery through 2024. From 2025, flagged non-boundaries are excluded. Names may vary or coincide. A dash means unavailable.</p>
     </details>
   </section>

@@ -125,4 +125,16 @@ for(const phrase of ['top 5 runs per year','most catches season-wise','highest s
 }
 const tied=result('most wickets every year in finals').list
 assert.ok(tied.length>19)
+const personal=result('most sixes on the 1st ball of his innings').list
+assert.equal(personal[0].name,'Sunil Narine')
+assert.equal(personal[0].sixes,8)
+assert.equal(personal.reduce((sum,p)=>sum+p.sixes,0),244)
+for(const phrase of ['his first ball','the first ball faced by each batter', "the first ball of the batsman's innings"]){
+  assert.equal(query('sixes on '+phrase).firstFaced,true)
+}
+const teamOpeners=result('sixes on the first ball of the complete innings').list
+assert.equal(teamOpeners.reduce((sum,p)=>sum+p.sixes,0),14)
+assert.equal(query('runs on the first ball of the team innings').opening,true)
+assert.throws(()=>query('most fifties on his first ball'),/all overs/)
+assert.ok(result('runs on his first ball in death overs').list.length)
 console.log('IPL query checks passed')

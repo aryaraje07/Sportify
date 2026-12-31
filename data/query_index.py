@@ -1,4 +1,4 @@
-"""Build a dictionary-encoded IPL index. Each row represents one batter and bowler per over, splitting out the opening delivery."""
+"""Build a dictionary-encoded IPL index. Each row represents one batter and bowler per over, separating team and batter openers."""
 import json
 import sys
 from scorecards import scorecards
@@ -9,6 +9,15 @@ from ipl_source import rows, labels, names, root
 matches = {m["id"]:m for m in rows("matches.csv","161188bddca2018c5a87c5ea303884de67dd6c86746b699f8be72fd456d09418")}
 groups = defaultdict(lambda: [0,0,0,0,0,0])
 seen=set()
+faced=set()
+
+def first_faced(mid, innings, batter, wide):
+    key = (mid, innings, batter)
+    if wide or key in faced:
+        return 0
+    faced.add(key)
+    return 1
+
 credited={"bowled","caught","caught and bowled","lbw","stumped","hit wicket"}
 def label(raw):
     return names.get(raw,labels.get(raw,raw))
@@ -20,7 +29,8 @@ for b in rows("deliveries.csv","183d4860c0a99dd215492fdcba2cc2ead35a05ee4ba6a5e2
     seen.add(mid)
     m=matches[mid]
     key=(label(b["batter"]),b["batting_team"],b["bowling_team"],int(b["inning"]),
-         int(b["over"])+1,m["venue"],int(m["season"]),label(b["bowler"]),mid,int(b["over"]=="0" and b["ball"]=="1"))
+         int(b["over"])+1,m["venue"],int(m["season"]),label(b["bowler"]),mid,int(b["over"]=="0" and b["ball"]=="1"),
+         first_faced(mid,int(b["inning"]),b["batter"],b["extras_type"]=="wides"))
     values=groups[key]
     runs=int(b["batsman_runs"])
     values[0]+=runs
@@ -67,7 +77,8 @@ def add_recent(path):
                         matches[mid] = info
                         key = (label(ball["batter"]), team, opponent, number,
                                over["over"]+1, info["venue"], int(season),
-                               label(ball["bowler"]), mid, int(over["over"]==0 and position==0))
+                               label(ball["bowler"]), mid, int(over["over"]==0 and position==0),
+                               first_faced(mid, number, ball["batter"], "wides" in ball.get("extras", {})))
                         values = groups[key]
                         runs = ball["runs"]["batter"]
                         boundary = not ball["runs"].get("non_boundary", False)
@@ -83,8 +94,10 @@ add_recent(path)
 cards = scorecards(path, matches, label, credited)
 columns={i:sorted({k[i] for k in groups}) for i in (0,1,2,5,7)}
 lookup={i:{s:j for j,s in enumerate(col)} for i,col in columns.items()}
-encoded=[[lookup[i][x] if i in lookup else int(x) for i,x in enumerate(k[:9])]+v+[k[9]] for k,v in groups.items()]
-# Columns 14 and 15 are zero-total deliveries and opening-delivery flag.
+encoded=[[lookup[i][x] if i in lookup else int(x) for i,x in enumerate(k[:9])]+v+[k[9],k[10]] for k,v in groups.items()]
+# Columns 14-16 count dots and flag team openers and first balls faced.
+assert sum(r[16] for r in encoded) == len(faced)
+assert all(r[10] == 1 for r in encoded if r[16])
 openers = Counter()
 for row in encoded:
     openers[row[8],row[3]] += row[15]

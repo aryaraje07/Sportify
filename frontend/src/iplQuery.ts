@@ -162,7 +162,7 @@ const terms:Record<Metric,string>={
 export const filters:Record<number,string>={0:'Batter',1:'Batting team',2:'Bowling team',3:'Innings',5:'Venue',7:'Bowler'}
 export function defaults(data:Index){
   const years=Object.keys(data.counts).map(Number)
-  return {start:Math.min(...years),end:Math.max(...years),from:1,to:20,minimums:{} as Partial<Record<Metric,number>>,yearly:false,stage:'',ascending:false,top:0,opening:false,byOpponent:false,metric:'runs' as Metric,conditions:{} as Record<number,string>}
+  return {start:Math.min(...years),end:Math.max(...years),from:1,to:20,minimums:{} as Partial<Record<Metric,number>>,yearly:false,stage:'',ascending:false,top:0,opening:false,firstFaced:false,byOpponent:false,metric:'runs' as Metric,conditions:{} as Record<number,string>}
 }
 export type Query=ReturnType<typeof defaults>
 export const aliases:Record<string,string[]>={
@@ -195,7 +195,14 @@ export function parse(text:string,data:Index){
   if(take(/\b(?:playoffs?|knockouts?)\b/))q.stage='Playoffs'
   else if(take(/\bfinals?\b(?! (?:\w+ )?overs?\b)/))q.stage='Final'
   s=s.replace(/\bsuccessful (?:run )?chases?\b/g,'successfulchases')
-  q.opening=!!take(/\b(?:(?:on|off|from|in) )?(?:the )?(?:first|1|opening) (?:ball|delivery)(?: (?:of|in) (?:the |an |each )?innings?)?\b/)
+  // Resolve possessives before normalizing player names. Bare first ball defaults to the team.
+  s=s.replace(/\b(?:batter|batsman|player|team)[\u2019']s\b/g,w=>w.slice(0,-2))
+    .replace(/\b(?:each|every|a|the) (batter|batsman|player|team) (?=(?:first|1) )/g,'$1 ')
+  const delivery=take(/\b(?:(?:on|off|from|in) )?(?:the )?(?:(his|her|their|own|batter|batsman|player|team) )?(?:first|1|opening) (?:ball|delivery)(?: (?:of|in) (?:(?:the|an|each|every|a) )?(?:(his|her|their|own|batter|batsman|player|team|complete|entire|whole) )?(?:own )?innings?| ((?:(?:he|she|they) )?faced)(?: by (?:the |each |a )?(?:batter|batsman|player))?)?\b/)
+  if(delivery){
+    q.firstFaced=!!delivery[3]||/^(his|her|their|own|batter|batsman|player)$/.test(delivery[2]||delivery[1]||'')
+    q.opening=!q.firstFaced
+  }
   q.byOpponent=!!take(/\bagainst (?:a |any |one |a single |the same )?team\b/)
   if(/\b(?:batter|batsman|batters|batsmen)\b/.test(s))s=s.replace(/\bdot balls?\b(?! faced)/,'dot balls faced')
   // Read thresholds before seasons so four-digit run totals aren't treated as years.
@@ -305,11 +312,11 @@ export function parse(text:string,data:Index){
 export function validationError(q:Query){
   if(fullCard(q)){
     const role=roleOf(q.metric)
-    if(q.opening||q.from!==1||q.to!==20)return 'This statistic requires complete innings. Choose all overs.'
+    if(q.opening||q.firstFaced||q.from!==1||q.to!==20)return 'This statistic requires complete innings. Choose all overs.'
     if((q.conditions[7]&&role!=='Bowler')||(q.conditions[0]&&role!=='Batter'))return 'This statistic cannot be split by individual opponent. Choose a team.'
     if(q.conditions[3]&&(role==='Player'||role==='Team'))return 'Match records require both innings.'
   }
-  const partial=q.opening||q.from!==1||q.to!==20||q.conditions[7]
+  const partial=q.opening||q.firstFaced||q.from!==1||q.to!==20||q.conditions[7]
   if(partial&&(['fifties','hundreds','high'] as Metric[]).some(k=>q.metric===k||q.minimums[k]!==undefined))
     return 'Innings scores and milestones require all overs and all bowlers. You can filter by opposing team.'
   return ''
@@ -410,7 +417,7 @@ export function search(data:Index,q:Query){
   for(const r of data.rows){
     if(stages&&!stages.has(r[8]))continue
     if(r[6]<q.start||r[6]>q.end||r[4]<q.from||r[4]>q.to||!tests.every(t=>t(r)))continue
-    if(q.opening&&!r[15])continue
+    if((q.opening&&!r[15])||(q.firstFaced&&!r[16]))continue
     const opponent=data.columns[bowling?1:2][r[bowling?1:2]]
     const against=q.byOpponent?' vs '+club(opponent):''
     const id=(q.yearly?r[6]+":":"")+r[index]+against
