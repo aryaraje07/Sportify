@@ -4,7 +4,7 @@ export type Metric=keyof typeof fields
 export const filters:Record<number,string>={0:'Batter',1:'Batting team',2:'Bowling team',3:'Innings',5:'Venue',7:'Bowler'}
 export function defaults(data:Index){
   const years=Object.keys(data.counts).map(Number)
-  return {start:Math.min(...years),end:Math.max(...years),from:1,to:20,min:0,metric:'runs' as Metric,conditions:{} as Record<number,string>}
+  return {start:Math.min(...years),end:Math.max(...years),from:1,to:20,min:0,minRuns:0,metric:'runs' as Metric,conditions:{} as Record<number,string>}
 }
 export type Query=ReturnType<typeof defaults>
 export const aliases:Record<string,string[]>={
@@ -33,6 +33,11 @@ export function parse(text:string,data:Index){
   }
   if(/\b(?:a single|a|one|single) season\b/.test(s))fail('Choose a specific year. This search combines the selected seasons.')
   s=s.replace(/\b(?:vs\.?|versus)\s+/g,'against ')
+  // Read thresholds before seasons so four-digit run totals aren't treated as years.
+  const runs=take(/\b(?:minimum of|minimum|min|at least) (\d+) runs?\b/)
+  if(runs)q.minRuns=+runs[1]
+  const minimum=take(/\b(?:minimum of|minimum|min|at least) (\d+) balls?(?: faced)?\b/)
+  if(minimum)q.min=+minimum[1]
   const range=take(/\b(\d{4}) (?:to|and|through) (\d{4})\b/)
   if(range){q.start=+range[1];q.end=+range[2]}
   else{
@@ -45,8 +50,6 @@ export function parse(text:string,data:Index){
     }
   }
   if(!data.counts[q.start]||!data.counts[q.end]||q.start>q.end)fail('Choose a valid season range within the archive.')
-  const minimum=take(/\b(?:minimum of|minimum|min|at least) (\d+) balls?(?: faced)?\b/)
-  if(minimum)q.min=+minimum[1]
   s=s.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten) (?=overs?\b)/g,(_,n)=>numbers[n]+' ')
   const span=take(/\b(?:overs? )?(\d+) (?:to|and) (\d+) overs?\b|\bovers? (\d+) (?:to|and) (\d+)\b/)
   if(span){q.from=+(span[1]||span[3]);q.to=+(span[2]||span[4])}
@@ -72,6 +75,7 @@ export function parse(text:string,data:Index){
   else if(take(/\bballs?(?: faced)?\b/))q.metric='balls'
   else if(!take(/\bruns?\b/))fail('Ask for runs, balls faced, fours, sixes, batting strike rate or wickets.')
   const bowling=q.metric==='wickets'
+  if(bowling&&q.minRuns)fail('Minimum runs applies to batting only.')
   if(bowling&&q.min)fail('Minimum balls faced applies to batting only.')
   function condition(k:number,value:string){
     if(q.conditions[k])fail('Use one '+filters[k].toLowerCase()+' per question.')
@@ -128,7 +132,7 @@ export function search(data:Index,q:Query){
     p.matches.add(r[8]);matches.add(r[8])
     p.runs+=r[9];p.balls+=r[10];p.fours+=r[11];p.sixes+=r[12];p.wickets+=r[13]
   }
-  const list=[...totals.values()].filter(p=>p.balls>=q.min)
+  const list=[...totals.values()].filter(p=>p.balls>=q.min&&p.runs>=q.minRuns)
   for(const p of list)p.rate=p.balls?100*p.runs/p.balls:null
   list.sort((a,b)=>(b[q.metric]??-1)-(a[q.metric]??-1)||a.name.localeCompare(b.name))
   return {list,count:matches.size}

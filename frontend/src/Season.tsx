@@ -51,14 +51,14 @@ function Builder({data}:{data:Index}){
         value={question} onChange={e=>{type(e.target.value);warn('');show(false)}}/>
       <button disabled={!question.trim()}>Search →</button>
     </form>
-    <p>Ask for runs, fours, sixes, balls faced, batting strike rate or wickets. Add a season range, player, team, opposition, innings or overs.</p>
+    <p>Ask for runs, fours, sixes, balls faced, batting strike rate or wickets. Add a season range, player, team, opposition, innings or overs. Set minimum runs or balls faced for batting.</p>
     {error&&<p role="alert">{error}</p>}
     <div className="flex gap-3 flex-wrap">
       <button aria-expanded={manual} onClick={()=>expand(!manual)}>{manual?'Hide filters':'Build with filters'}</button>
       <button onClick={()=>{set(defaults(data));type('');warn('');show(false);expand(false)}}>Reset</button>
     </div>
     {manual&&<div className="conditions">
-      <label>Rank by<select value={q.metric} onChange={e=>apply({...q,metric:e.target.value as Metric,min:e.target.value==='wickets'?0:q.min})}>{metrics.map(k=><option key={k} value={k}>{fields[k]}</option>)}</select></label>
+      <label>Rank by<select value={q.metric} onChange={e=>apply({...q,metric:e.target.value as Metric,min:e.target.value==='wickets'?0:q.min,minRuns:e.target.value==='wickets'?0:q.minRuns})}>{metrics.map(k=><option key={k} value={k}>{fields[k]}</option>)}</select></label>
       {(['start','end'] as const).map(k=><label key={k}>{k==='start'?'First season':'Last season'}
         <select value={q[k]} onChange={e=>{
           const y=+e.target.value
@@ -74,12 +74,13 @@ function Builder({data}:{data:Index}){
         change={from=>apply({...q,from,to:Math.max(q.to,from)})}/>
       <SportRange sport="cricket" label="Last over" min={1} max={20} value={q.to}
         change={to=>apply({...q,to,from:Math.min(q.from,to)})}/>
+      {!bowling&&<label>Minimum runs<input type="number" min="0" value={q.minRuns||''} placeholder="0" onChange={e=>apply({...q,minRuns:Math.max(0,Math.floor(+e.target.value))})}/></label>}
       {!bowling&&<label>Minimum balls<input type="number" min="0" value={q.min||''} placeholder="0" onChange={e=>apply({...q,min:Math.max(0,Math.floor(+e.target.value))})}/></label>}
       {!active&&<button onClick={()=>apply(q)}>Show results</button>}
     </div>}
     {result&&<>
       <div className="summary-line">{[fields[q.metric],q.start===q.end?q.start:q.start+'–'+q.end,'Overs '+q.from+'–'+q.to,
-        ...Object.entries(q.conditions).filter(([,v])=>v).map(([k,v])=>filters[+k]+': '+label(+k,v)),...(q.min?[q.min+'+ balls']:[])].map(x=><span key={x}>{x}</span>)}</div>
+        ...Object.entries(q.conditions).filter(([,v])=>v).map(([k,v])=>filters[+k]+': '+label(+k,v)),...(q.minRuns?[q.minRuns+'+ runs']:[]),...(q.min?[q.min+'+ balls']:[])].map(x=><span key={x}>{x}</span>)}</div>
       <div role="status">{leader&&leader[q.metric]!==null?<><h3>{leader.name}{ties>1?' + '+(ties-1)+' tied':''} · {value(leader[q.metric],q.metric)} {fields[q.metric].toLowerCase()}</h3>
         {result.list.length} {bowling?'bowlers':'batters'} · {result.count} matches with matching deliveries before qualification</>:'No qualifying records. Try adjusting the filters.'}</div>
       {!!leader&&<div className="overflow-x-auto max-h-96"><table><thead><tr><th>{bowling?'Bowler':'Batter'}</th>{columns.map(k=><th key={k}>{fields[k]}</th>)}<th>Matches</th></tr></thead>
