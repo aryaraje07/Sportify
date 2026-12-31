@@ -61,4 +61,26 @@ assert.equal(qualified.length,10)
 assert.ok(qualified.every(p=>p.runs>=100 && p.sixes>=5 && p.balls>=50 && p.boundaries===p.fours+p.sixes))
 assert.throws(()=>query('runs min 3 wickets'))
 assert.equal(query('Bumrah wkts in 2026').conditions[7],'JJ Bumrah')
+const leaders=[
+  ['most fifties','Virat Kohli','fifties',68],
+  ['most half-centuries in 2026','B Sai Sudharsan','fifties',8],
+  ['most centuries','Virat Kohli','hundreds',9],
+  ['highest score','Chris Gayle','high',175],
+  ['player to hot most sixex on the 1st ball of the innings','Yashasvi Jaiswal','sixes',4],
+  ['player with the most no of dot balls','B Kumar','dots',1897],
+  ['most dot balls faced','Virat Kohli','dotsFaced',2180],
+  ['Player with highest runs against a team','Rohit Sharma vs Kolkata Knight Riders','runs',1176],
+  ['most fifties against a team','David Warner vs Kings XI Punjab','fifties',11],
+  ['most 50s against CSK','Virat Kohli','fifties',10]
+]
+for(const [phrase,name,metric,total] of leaders){
+  const parsed=query(phrase)
+  assert.equal(parsed.metric,metric,phrase)
+  const first=search(data,parsed).list[0]
+  assert.equal(first.name,name,phrase)
+  assert.equal(first[metric],total,phrase)
+}
+assert.throws(()=>query('most fifties in powerplay'),/all overs/)
+assert.throws(()=>query('highest score against Bumrah'),/all bowlers/)
+assert.equal(query('most sixes off the opening delivery').opening,true)
 console.log('IPL query checks passed')
