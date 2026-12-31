@@ -49,7 +49,7 @@ function Builder({data}:{data:Index}){
   const value=(n:number|null,k:Metric)=>n===null?'—':['rate','economy','average','bowlAverage','bowlRate','winRate'].includes(k)?n.toFixed(2):n.toLocaleString('en-US')
   const leader=result?.list[0]
   const ties=leader?result!.list.filter(p=>p[q.metric]===leader[q.metric]).length:0
-  let rank=0
+  let rank=0,seasonStart=0
   return <section className="sheet lab ask">
     <small>IPL · {years[0]}–{years.at(-1)} · {Object.values(data.counts).reduce((a,b)=>a+b,0).toLocaleString('en-US')} MATCHES WITH DELIVERIES</small>
     <h2>Ask a cricket question</h2>
@@ -74,6 +74,8 @@ function Builder({data}:{data:Index}){
       <label>Rank by<select value={q.metric} onChange={e=>rankBy(e.target.value as Metric)}>
         {categories.map(c=><optgroup key={c} label={c}>{metrics.filter(k=>roleOf(k)===c).map(k=><option key={k} value={k}>{fields[k]}</option>)}</optgroup>)}
       </select></label>
+      <label>Seasons<select value={q.yearly?'each':'all'} onChange={e=>apply({...q,yearly:e.target.value==='each'})}>
+        <option value="all">Combined</option><option value="each">Rank each season</option></select></label>
       <label>Order<select value={q.ascending?'asc':'desc'} onChange={e=>apply({...q,ascending:e.target.value==='asc'})}>
         <option value="desc">Highest first</option><option value="asc">Lowest first</option></select></label>
       {(['start','end'] as const).map(k=><label key={k}>{k==='start'?'First season':'Last season'}
@@ -100,24 +102,25 @@ function Builder({data}:{data:Index}){
       {available.map(k=><label key={k}>Minimum {fields[k].toLowerCase()}
         <input type="number" min="0" value={q.minimums[k]??''} placeholder="0" onChange={e=>apply({...q,minimums:{...q.minimums,[k]:e.target.value?Math.max(0,Math.floor(+e.target.value)):undefined}})}/>
       </label>)}
-      <label>Top results<input type="number" min="1" value={q.top||''} placeholder="All" onChange={e=>apply({...q,top:Math.max(0,Math.floor(+e.target.value))})}/></label>
+      <label>{q.yearly?'Top ranks per season':'Top results'}<input type="number" min="1" value={q.top||''} placeholder={q.yearly?"1":"All"} onChange={e=>apply({...q,top:Math.max(0,Math.floor(+e.target.value))})}/></label>
       {!active&&<button onClick={()=>apply(q)}>Show results</button>}
     </div>}
     {result&&<>
       <div className="summary-line">{[fields[q.metric],...(q.stage?[q.stage]:[]),q.start===q.end?q.start:q.start+'–'+q.end,...(q.byOpponent?['By opponent']:[]),fullCard(q)?'Scorecards':q.opening?'Opening delivery':'Overs '+q.from+'–'+q.to,
-        ...Object.entries(q.conditions).filter(([,v])=>v).map(([k,v])=>(filters[+k]??role)+': '+label(+k,v)),...metrics.filter(k=>q.minimums[k]!==undefined).map(k=>q.minimums[k]+'+ '+fields[k].toLowerCase()),...(q.top?['Top '+q.top]:[])].map(x=><span key={x}>{x}</span>)}</div>
-      <div role="status">{leader&&leader[q.metric]!==null?<><h3>{leader.name}{ties>1?' + '+(ties-1)+' tied':''} · {value(leader[q.metric],q.metric)} {fields[q.metric].toLowerCase()}</h3>
-        {result.list.length} {q.byOpponent?'matchups':role.toLowerCase()+'s'} · {result.count} matches with matching deliveries before qualification</>:'No qualifying records. Try adjusting the filters.'}</div>
-      {!!leader&&<div className="overflow-x-auto max-h-96"><table><thead><tr><th>{role}</th>{columns.map(k=><th key={k}>{fields[k]}</th>)}<th>Matches</th></tr></thead>
+        ...Object.entries(q.conditions).filter(([,v])=>v).map(([k,v])=>(filters[+k]??role)+': '+label(+k,v)),...metrics.filter(k=>q.minimums[k]!==undefined).map(k=>q.minimums[k]+'+ '+fields[k].toLowerCase()),...(q.yearly?['Top '+(q.top||1)+' per season']:q.top?['Top '+q.top]:[])].map(x=><span key={x}>{x}</span>)}</div>
+      <div role="status">{leader&&leader[q.metric]!==null?<>{q.yearly?<h3>{fields[q.metric]} by season - {new Set(result.list.map(p=>p.year)).size} seasons with qualifying results</h3>:<h3>{leader.name}{ties>1?' + '+(ties-1)+' tied':''} · {value(leader[q.metric],q.metric)} {fields[q.metric].toLowerCase()}</h3>}
+        {result.list.length} {q.yearly?'ranked entries':q.byOpponent?'matchups':role.toLowerCase()+'s'} · {result.count} matches with matching deliveries before qualification</>:'No qualifying records. Try adjusting the filters.'}</div>
+      {!!leader&&<div className="overflow-x-auto max-h-96"><table><thead><tr>{q.yearly&&<th>Season</th>}<th>{role}</th>{columns.map(k=><th key={k}>{fields[k]}</th>)}<th>Matches</th></tr></thead>
       <tbody>{result.list.slice(0,limit).map((p,i)=>{
-        if(!i||result.list[i-1][q.metric]!==p[q.metric])rank=i+1
-        return <tr key={p.name}><th><span>{p[q.metric]===null?'—':rank}</span>{p.name}<em title={[...p.teams].join(', ')}>{[...p.teams].join(', ')}</em></th>
+        if(!i||result.list[i-1].year!==p.year)seasonStart=i
+        if(i===seasonStart||result.list[i-1][q.metric]!==p[q.metric])rank=i-seasonStart+1
+        return <tr key={p.year+':'+p.name}>{q.yearly&&<td>{p.year}</td>}<th><span>{p[q.metric]===null?'—':rank}</span>{p.name}<em title={[...p.teams].join(', ')}>{[...p.teams].join(', ')}</em></th>
           {columns.map(k=><td key={k} className={q.metric===k?'highlight':''}>{value(p[k],k)}</td>)}<td>{p.matches.size}</td></tr>
       })}</tbody></table></div>}
       {limit<result.list.length&&<button onClick={()=>more(limit+50)}>Show more</button>}
     </>}
     <details><summary>How search works & data coverage</summary>
-      <p>Search matches supported English phrases and archive names. Use filters for initials and venues. Season totals are combined. Powerplay means overs 1–6, middle 7–15 and death 16–20. Last over means over 20, even in shortened games. Chasing means the second innings.</p>
+      <p>Search matches supported English phrases and archive names. Use filters for initials and venues. Seasons are combined by default. Add "every year" to rank each season separately. Each season shows first place including ties unless you ask for more ranks. Powerplay means overs 1–6, middle 7–15 and death 16–20. Last over means over 20, even in shortened games. Chasing means the second innings.</p>
       <p>Scorecard stats use whole innings or matches. Economy uses six legal balls per over. Bowling average and bowling strike rate use credited wickets. Batting average divides runs by dismissals. Undefined rates appear last. Win percentage includes all matches with deliveries. Team names follow the scorecards, combining Bangalore and Bengaluru for RCB. Playoffs include all postseason stages. Partnerships use runs while a pair is at the crease. Fielding records count named involvements, including shared run-outs. Squad appearances use the listed players. Regulation ties also count when a super over decided the winner.</p>
       <p>Fifties are scores of 50 to 99. Hundreds include every score of 100 or more. Innings batted counts appearances on strike. First ball means the first recorded delivery, including a wide or no-ball. Dot balls score zero team runs and default to bowlers. Ask for dot balls faced to rank batters. Use "against a team" to compare player and opponent pairs.</p>
       <p>Boundaries combine fours and sixes. Super overs excluded. Balls exclude wides. Strike rate is 100 × runs / balls before rounding. Wickets exclude run-outs and other non-bowler dismissals. Fours and sixes use batter runs per delivery through 2024. From 2025, flagged non-boundaries are excluded. Names may vary or coincide. A dash means unavailable.</p>

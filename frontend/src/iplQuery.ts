@@ -162,7 +162,7 @@ const terms:Record<Metric,string>={
 export const filters:Record<number,string>={0:'Batter',1:'Batting team',2:'Bowling team',3:'Innings',5:'Venue',7:'Bowler'}
 export function defaults(data:Index){
   const years=Object.keys(data.counts).map(Number)
-  return {start:Math.min(...years),end:Math.max(...years),from:1,to:20,minimums:{} as Partial<Record<Metric,number>>,stage:'',ascending:false,top:0,opening:false,byOpponent:false,metric:'runs' as Metric,conditions:{} as Record<number,string>}
+  return {start:Math.min(...years),end:Math.max(...years),from:1,to:20,minimums:{} as Partial<Record<Metric,number>>,yearly:false,stage:'',ascending:false,top:0,opening:false,byOpponent:false,metric:'runs' as Metric,conditions:{} as Record<number,string>}
 }
 export type Query=ReturnType<typeof defaults>
 export const aliases:Record<string,string[]>={
@@ -189,6 +189,7 @@ export function parse(text:string,data:Index){
     if(match)s=s.replace(re,' ').replace(/\s+/g,' ')
     return match
   }
+  q.yearly=!!take(/\b(?:(?:every|each|per|by) (?:ipl )?(?:year|season)|(?:year|season) (?:by (?:year|season)|(?:to )?wise)|yearwise|seasonwise|yearly|annually)\b/)
   if(/\b(?:a single|a|one|single) season\b/.test(s))fail('Choose a specific year. This search combines the selected seasons.')
   s=s.replace(/\b(?:vs\.?|versus)\s+/g,'against ')
   if(take(/\b(?:playoffs?|knockouts?)\b/))q.stage='Playoffs'
@@ -314,19 +315,31 @@ export function validationError(q:Query){
   return ''
 }
 
-function blank(name:string){
+function blank(name:string,year=0){
   return Object.assign(Object.fromEntries(metrics.map(k=>[k,0])) as Record<Metric,number|null>,
-    {name,teams:new Set<string>(),matches:new Set<number>()})
+    {name,year,teams:new Set<string>(),matches:new Set<number>()})
 }
 type RecordRow=ReturnType<typeof blank>
 function finish(rows:RecordRow[],q:Query,count:number){
   const requirements=metrics.filter(k=>q.minimums[k]!==undefined)
   const list=rows.filter(p=>p[q.metric]!==null&&requirements.every(k=>(p[k]??-1)>=q.minimums[k]!))
   list.sort((a,b)=>{
+    if(a.year!==b.year)return b.year-a.year
     const x=a[q.metric],y=b[q.metric]
     if(x===null||y===null)return Number(x===null)-Number(y===null)
     return (q.ascending?x-y:y-x)||a.name.localeCompare(b.name)
   })
+  if(q.yearly){
+    let rank=0,position=0
+    const leaders=list.filter((p,i)=>{
+      const prev=list[i-1]
+      if(!prev||prev.year!==p.year)position=0
+      position++
+      if(position===1||prev[q.metric]!==p[q.metric])rank=position
+      return rank<=(q.top||1)
+    })
+    return {list:leaders,count}
+  }
   return {list:q.top?list.slice(0,q.top):list,count}
 }
 
@@ -347,8 +360,9 @@ function scoreSearch(data:Index,q:Query){
       if(role==='Pair'&&q.conditions[9]&&!player.split(' & ').includes(q.conditions[9]))continue
       if((role!=='Pair'&&!accepts(9,player))||!accepts(0,player)||!accepts(7,player))continue
       const name=(role==='Team'?club(player):player)+(q.byOpponent?' vs '+club(opponent):'')
-      if(!rows.has(name))rows.set(name,blank(name))
-      const p=rows.get(name)!
+      const key=q.yearly?year+':'+name:name
+      if(!rows.has(key))rows.set(key,blank(name,q.yearly?year:0))
+      const p=rows.get(key)!
       p.teams.add(team);p.matches.add(mid);matches.add(mid)
       for(const [field,n] of Object.entries(stats)){
         if(!(field in fields))continue
@@ -399,8 +413,8 @@ export function search(data:Index,q:Query){
     if(q.opening&&!r[15])continue
     const opponent=data.columns[bowling?1:2][r[bowling?1:2]]
     const against=q.byOpponent?' vs '+club(opponent):''
-    const id=r[index]+against
-    if(!totals.has(id))totals.set(id,{...blank(''),name:data.columns[index][r[index]]+against,scores:new Map(),fifties:0,hundreds:0,high:0,innings:0,dots:0,dotsFaced:0,teams:new Set(),matches:new Set(),runs:0,balls:0,fours:0,sixes:0,boundaries:0,wickets:0,rate:null})
+    const id=(q.yearly?r[6]+":":"")+r[index]+against
+    if(!totals.has(id))totals.set(id,{...blank('',q.yearly?r[6]:0),name:data.columns[index][r[index]]+against,scores:new Map(),fifties:0,hundreds:0,high:0,innings:0,dots:0,dotsFaced:0,teams:new Set(),matches:new Set(),runs:0,balls:0,fours:0,sixes:0,boundaries:0,wickets:0,rate:null})
     const p=totals.get(id)!
     p.teams.add(data.columns[team][r[team]])
     p.matches.add(r[8]);matches.add(r[8])

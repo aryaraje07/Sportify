@@ -101,4 +101,28 @@ const kohli=result('Kohli batting average').list[0]
 assert.equal(kohli.average,kohli.runs/kohli.outs)
 assert.equal(kohli.runs,9336)
 assert.throws(()=>query('most catches in last 3 overs'),/complete innings/)
+const yearly=result('most wickets every year').list
+assert.equal(yearly.length,19)
+assert.deepEqual(yearly.map(p=>p.year),Array.from({length:19},(_,i)=>2026-i))
+for(const p of yearly){
+  const first=result('most wickets in '+p.year).list[0]
+  assert.deepEqual([p.name,p.wickets],[first.name,first.wickets])
+}
+for(const [key,label] of Object.entries(fields)){
+  const q=query(label+' each season')
+  assert.equal(q.metric,key)
+  assert.ok(q.yearly)
+}
+for(const phrase of ['top 5 runs per year','most catches season-wise','highest strike rate by season min 100 balls']){
+  const q=query(phrase+' since 2025')
+  assert.ok(q.yearly)
+  for(const year of [2025,2026]){
+    const actual=search(data,q).list.filter(p=>p.year===year)
+    const single=search(data,{...q,start:year,end:year,yearly:false,top:0}).list
+    const cutoff=single[(q.top||1)-1][q.metric]
+    assert.deepEqual(actual.map(p=>p.name),single.filter(p=>p[q.metric]>=cutoff).map(p=>p.name))
+  }
+}
+const tied=result('most wickets every year in finals').list
+assert.ok(tied.length>19)
 console.log('IPL query checks passed')
