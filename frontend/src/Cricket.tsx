@@ -105,7 +105,7 @@ function History({route}:{route:string}){
       <div className="shortcuts" onClick={unlock}>{tabs.map(view =>
         <a key={view} href={url({format:'IPL',view})}>{view} ↗</a>)}</div>
     </section>}
-    <p>Figures cover available matches only. International records end in 2019 or early 2020. IPL records end in 2024.</p></>}
+    <p>Figures cover available matches only. International records end in 2019 or early 2020. IPL history tables end in 2024. The IPL query builder covers 2008 through 2026.</p></>}
   </section>
 }
 function summarize(lines: Line[]): Player[] {

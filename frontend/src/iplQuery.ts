@@ -70,8 +70,8 @@ export function parse(text:string,data:Index){
   else if(take(/\b(batting first|1 innings?)\b/))q.conditions[3]='1'
   if(take(/\b(wickets?|dismissed|dismissals?|got out)\b/))q.metric='wickets'
   else if(take(/\b(strike ?rate|sr)\b/))q.metric='rate'
-  else if(take(/\b(sixes|6s)\b/))q.metric='sixes'
-  else if(take(/\b(fours|4s)\b/))q.metric='fours'
+  else if(take(/\b(six(?:es)?|6s)\b/))q.metric='sixes'
+  else if(take(/\b(fours?|4s)\b/))q.metric='fours'
   else if(take(/\bballs?(?: faced)?\b/))q.metric='balls'
   else if(!take(/\bruns?\b/))fail('Ask for runs, balls faced, fours, sixes, batting strike rate or wickets.')
   const bowling=q.metric==='wickets'

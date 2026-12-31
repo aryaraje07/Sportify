@@ -1,5 +1,7 @@
 """Build a dictionary-encoded IPL index. Each row represents one batter and bowler in one over."""
 import json
+import sys
+from zipfile import ZipFile
 from collections import Counter, defaultdict
 from ipl_source import rows, labels, names, root
 
@@ -38,9 +40,46 @@ for y,season in games.items():
 from ipl_source import archive
 for year in games:
     assert sum(v[4] for k,v in groups.items() if str(k[6])==year)==sum(p["wickets"] for p in archive if str(p["year"])==year)
+# Supplement the pinned CSV seasons with Cricsheet IPL JSON.
+def add_recent(path):
+    with ZipFile(path) as archive_zip:
+        for file in sorted(archive_zip.namelist()):
+            if not file.endswith(".json"):
+                continue
+            match = json.loads(archive_zip.read(file))
+            info = match["info"]
+            season = str(info["season"])
+            if season not in ("2025", "2026"):
+                continue
+            mid = file.removesuffix(".json")
+            assert mid.isdigit() and mid not in matches
+            assert info["event"]["name"] == "Indian Premier League"
+            for number, innings in enumerate(match["innings"], 1):
+                if innings.get("super_over"):
+                    continue
+                assert number <= 2
+                team = innings["team"]
+                opponent, = set(info["teams"]) - {team}
+                for over in innings["overs"]:
+                    for ball in over["deliveries"]:
+                        matches[mid] = info
+                        key = (label(ball["batter"]), team, opponent, number,
+                               over["over"]+1, info["venue"], int(season),
+                               label(ball["bowler"]), mid)
+                        values = groups[key]
+                        runs = ball["runs"]["batter"]
+                        boundary = not ball["runs"].get("non_boundary", False)
+                        values[0] += runs
+                        values[1] += "wides" not in ball.get("extras", {})
+                        values[2] += runs == 4 and boundary
+                        values[3] += runs == 6 and boundary
+                        values[4] += sum(w["kind"] in credited for w in ball.get("wickets", []))
+
+add_recent(sys.argv[1] if len(sys.argv)>1 else root/"ipl.zip")
 columns={i:sorted({k[i] for k in groups}) for i in (0,1,2,5,7)}
 lookup={i:{s:j for j,s in enumerate(col)} for i,col in columns.items()}
 encoded=[[lookup[i][x] if i in lookup else int(x) for i,x in enumerate(k)]+v for k,v in groups.items()]
-counts=Counter(m["season"] for m in matches.values())
+counts=Counter(str(m["season"]) for m in matches.values())
+assert counts["2025"] == counts["2026"] == 74
 (public/"ipl-query.json").write_text(json.dumps(dict(columns=columns,counts=counts,rows=encoded),separators=(",",":")),encoding="utf8")
-print(len(groups),len(totals),len(seen),len(counts))
+print(len(groups),len(totals),len(matches),len(counts))

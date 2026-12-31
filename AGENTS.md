@@ -17,5 +17,5 @@ Lesson 02 reviewed. Lesson 03 implemented. Mixed-case coverage complete. Continu
 
 
 
-GitHub workflow requested by the user: after each change, test it, review the diff, commit the intended project changes and push to the user-designated GitHub repository and branch once configured. Never include secrets, local credentials or unrelated changes. Do not force push. Report any failed push.
+GitHub workflow requested by the user: after each change, test it, review the diff, commit the intended project changes and push to the user-designated GitHub repository and branch automatically only for the first push each day. Ask for approval before every subsequent push that day. Never include secrets, local credentials or unrelated changes. Do not force push. Report any failed push.
 Football is active alongside Cricket. Keep World Cup data separate from cricket and verify shootouts in games and team records.

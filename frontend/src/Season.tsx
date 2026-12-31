@@ -93,7 +93,7 @@ function Builder({data}:{data:Index}){
     </>}
     <details><summary>How search works & data coverage</summary>
       <p>Search matches supported English phrases and archive names. Use filters for initials and venues. Season totals are combined. Powerplay means overs 1–6, middle 7–15 and death 16–20. Last over means over 20, even in shortened games. Chasing means the second innings.</p>
-      <p>Super overs excluded. Balls exclude wides. Strike rate is 100 × runs / balls before rounding. Wickets exclude run-outs and other non-bowler dismissals. Fours and sixes count batter runs per delivery without a non-boundary flag. Names may vary or coincide. A dash means unavailable.</p>
+      <p>Super overs excluded. Balls exclude wides. Strike rate is 100 × runs / balls before rounding. Wickets exclude run-outs and other non-bowler dismissals. Fours and sixes use batter runs per delivery through 2024. From 2025, flagged non-boundaries are excluded. Names may vary or coincide. A dash means unavailable.</p>
     </details>
   </section>
 }
