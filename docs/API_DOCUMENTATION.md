@@ -4,7 +4,7 @@ Public GET requests on http://127.0.0.1:18080 return JSON arrays.
 
 | Path | Contents |
 | --- | --- |
-| /api/v1/sports | slug, displayName and status. Only cricket is ACTIVE. Five are COMING_SOON. |
+| /api/v1/sports | slug, displayName and status. Cricket and football are ACTIVE. Four are COMING_SOON. |
 | /api/v1/cricket/editions/ipl-2024/batting | name, team, runs, balls and innings for 170 snapshot entries |
 | /api/v1/cricket/history/formats | Seven groups with case-sensitive group keys |
 | /api/v1/cricket/history/{group} | Yearly records for IPL or Men/Women followed by -Test, -ODI or -T20I. Unknown keys return 404. |

@@ -1,0 +1,24 @@
+﻿.football .cup-banner {
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;
+  background:linear-gradient(110deg,#083442,#09674f99),repeating-linear-gradient(90deg,#127e65 0 65px,#159676 65px 130px);
+  color:white;border-radius:20px;padding:26px;margin:32px 0 20px
+}
+.cup-banner small {color:#d5fc78;letter-spacing:.16em;font-weight:bold}
+.football .cup-banner h2 {font:clamp(24px,4vw,42px) Anton,Impact,sans-serif;margin:6px 0}
+.football select {background:var(--surface);color:var(--text);border:1px solid var(--line);padding:10px;border-radius:12px}
+.football .tiles {margin-top:18px}
+.records h2 {font-size:24px;font-weight:800;margin:20px 0 6px}
+.records .scores {max-height:380px;overflow:auto;margin-top:16px;font-variant-numeric:tabular-nums}
+.records table {width:100%;text-align:right}
+.records :is(td,th) {padding:10px;border-bottom:1px solid var(--line)}
+.records th:first-child {text-align:left}
+.records thead th {position:sticky;top:0;background:var(--panel)}
+.records article {display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;border-bottom:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}
+.records article small {grid-column:1/-1;color:var(--muted)}
+.records article b {color:var(--accent);max-width:120px}
+@media(max-width:650px){
+  .football .tiles[data-filter] .tile {grid-column:1/-1}
+  .football .cup-banner {margin-top:16px}
+  .records article {font-size:13px}
+  .records article b {max-width:76px}
+}

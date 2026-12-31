@@ -2,6 +2,7 @@
 import { createRoot } from 'react-dom/client'
 import './style.css'
 import './sports.css'
+import Football from './Football'
 import Cricket from './Cricket'
 import Carousel from './Carousel'
 
@@ -73,6 +74,7 @@ function App() {
       {selected ? <>
         <a href="#/" className="back">← All sports</a>
         <h1>{selected.displayName}</h1>
+        {selected.slug === 'football' && <Football route={route} />}
         {selected.slug === 'cricket' && <Cricket route={route} />}
       </> : <>
         <div className="headline">

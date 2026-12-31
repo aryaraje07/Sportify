@@ -11,9 +11,9 @@
 .page:has(.cricket) main>.back {margin:0 12px 0 0;font-size:14px;color:var(--muted)}
 .page:has(.cricket) main>.back:after {content:'/';margin-left:12px;opacity:.55}
 .page:has(.cricket) main>h1 {display:inline;font-size:17px;letter-spacing:-.02em}
-main>.cricket>nav[aria-label="Cricket sections"] {float:right;display:inline-flex;margin:-6px 0 0;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:50px;gap:1px}
-main>.cricket>nav[aria-label="Cricket sections"] a {background:transparent;color:var(--muted);padding:7px 21px;border-radius:40px;font-size:14px}
-main>.cricket>nav[aria-label="Cricket sections"] a[aria-current] {background:var(--signal);color:#172213}
+main>.cricket>nav[aria-label$=" sections"] {float:right;display:inline-flex;margin:-6px 0 0;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:50px;gap:1px}
+main>.cricket>nav[aria-label$=" sections"] a {background:transparent;color:var(--muted);padding:7px 21px;border-radius:40px;font-size:14px}
+main>.cricket>nav[aria-label$=" sections"] a[aria-current] {background:var(--signal);color:#172213}
 main>.cricket>:not(nav){clear:both}
 main>.cricket>.pavilion,main>.cricket>.cricket {padding-top:18px}
 .cricket .sheet,.league,.franchise {border-radius:18px}
@@ -118,7 +118,7 @@ main>.cricket>.pavilion,main>.cricket>.cricket {padding-top:18px}
  .arena .court .grid button {font-size:12px;padding:6px}
  .arena .court .choices button {padding:12px;font-size:14px}
  .tally div {padding:10px}
- main>.cricket>nav[aria-label="Cricket sections"] a {padding:6px 12px;font-size:13px}
+ main>.cricket>nav[aria-label$=" sections"] a {padding:6px 12px;font-size:13px}
  .page:has(.cricket) main>.back {font-size:13px;margin-right:6px}
  .page:has(.cricket) main>.back:after {margin-left:6px}
  .court-top {font-size:10px}

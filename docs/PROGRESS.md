@@ -27,3 +27,6 @@ Bright result banners, mode-specific breakdowns, reduced-motion-aware celebratio
 Seven seconds per decision across all 12 arcade games plus Higher or Lower. Draft timeouts close incomplete squads, auction timeouts pass without spending. Untimed practice remains available.
 2026-12-30. Question-first IPL search now covers 2008–2024, 1,095 matches. Runs, balls, fours and sixes reconciled to game cards and wickets to season aggregates from the same source. Added search regression checks. Chrome verified queries, errors, manual filtering and mobile width.
 2026-12-30. IPL query builder omits inline credits. Credit information retained in project documentation and media views. Initialized local Git main branch. Configured origin at https://github.com/aryaraje07/Sportify.git for main.
+
+## Football
+Games and Stats cover the 2014, 2018 and 2022 men's World Cups. The frontend snapshot uses public domain [OpenFootball](https://github.com/openfootball/worldcup.json) match data from each year's worldcup.json. Each edition has 64 matches. Goals include extra time and exclude shootouts (171, 169 and 172 respectively). Match call uses shootout winners. Team records count level scores as draws.

@@ -13,11 +13,11 @@ class SportControllerTest {
     void filtersCatalogueByAvailability() throws Exception {
         mvc.perform(get("/api/v1/sports").param("status", "ACTIVE"))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$[*].slug", contains("cricket")));
+            .andExpect(jsonPath("$[*].slug", containsInAnyOrder("cricket", "football")));
         mvc.perform(get("/api/v1/sports").param("status", "COMING_SOON"))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$[*].slug", containsInAnyOrder(
-                "football", "basketball", "formula-1", "tennis", "kabaddi")));
+                "basketball", "formula-1", "tennis", "kabaddi")));
     }
 
     @Test
@@ -45,13 +45,13 @@ class SportControllerTest {
     }
 
     @Test
-    void catalogueHasSixDistinctSportsAndOnlyCricketIsActive() throws Exception {
+    void catalogueHasSixDistinctSportsWithTwoActive() throws Exception {
         mvc.perform(get("/api/v1/sports"))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$[*].slug", containsInAnyOrder(
                 "cricket", "football", "basketball", "formula-1", "tennis", "kabaddi")))
-            .andExpect(jsonPath("$[?(@.status == 'ACTIVE')].slug", contains("cricket")))
-            .andExpect(jsonPath("$[?(@.status == 'COMING_SOON')]", hasSize(5)));
+            .andExpect(jsonPath("$[?(@.status == 'ACTIVE')].slug", containsInAnyOrder("cricket", "football")))
+            .andExpect(jsonPath("$[?(@.status == 'COMING_SOON')]", hasSize(4)));
     }
 }
 

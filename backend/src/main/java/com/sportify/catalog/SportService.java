@@ -21,7 +21,7 @@ public class SportService {
     public List<SportSummary> listSports() {
         return List.of(
             new SportSummary("cricket", "Cricket", ACTIVE),
-            new SportSummary("football", "Football", COMING_SOON),
+            new SportSummary("football", "Football", ACTIVE),
             new SportSummary("basketball", "Basketball", COMING_SOON),
             new SportSummary("formula-1", "Formula 1", COMING_SOON),
             new SportSummary("tennis", "Tennis", COMING_SOON),
