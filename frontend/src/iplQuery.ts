@@ -47,7 +47,9 @@ const additional={
   ties:'Regulation ties',
   played:'Team matches',
 }
-export const fields={...additional,runs:'Runs',dotsFaced:'Dot balls faced',dots:'Dot balls bowled',fifties:'Fifties',hundreds:'Hundreds',high:'Highest score',innings:'Innings batted',balls:'Balls faced',fours:'Fours',sixes:'Sixes',boundaries:'Boundaries',rate:'Strike rate',wickets:'Wickets'}
+export const fields={...additional,
+  sixesConceded:'Sixes conceded',foursConceded:'Fours conceded',boundariesConceded:'Boundaries conceded',
+  runs:'Runs',dotsFaced:'Dot balls faced',dots:'Dot balls bowled',fifties:'Fifties',hundreds:'Hundreds',high:'Highest score',innings:'Innings batted',balls:'Balls faced',fours:'Fours',sixes:'Sixes',boundaries:'Boundaries',rate:'Strike rate',wickets:'Wickets'}
 export type Metric=keyof typeof fields
 export const metrics=Object.keys(fields) as Metric[]
 const roles:Partial<Record<Metric,Role>>={
@@ -93,6 +95,7 @@ const roles:Partial<Record<Metric,Role>>={
   noResult:'Team',
   ties:'Team',
   played:'Team',
+  sixesConceded:'Bowler',foursConceded:'Bowler',boundariesConceded:'Bowler',
   wickets:'Bowler',dots:'Bowler'
 }
 export const roleOf=(k:Metric):Role=>roles[k]??'Batter'
@@ -145,6 +148,9 @@ const terms:Record<Metric,string>={
   noResult:'no results?',
   ties:'tied matches|(?:regulation )?ties',
   played:'team matches',
+  sixesConceded:'(?:six(?:es)?|6s) (?:conceded|given away|allowed)',
+  foursConceded:'(?:fours?|4s) (?:conceded|given away|allowed)',
+  boundariesConceded:'boundar(?:y|ies) (?:conceded|given away|allowed)',
   runs:'run tally|runs?',
   dotsFaced:'dot ?balls? faced|dots? faced|faced (?:the )?(?:most )?dot ?balls?',
   dots:'dot ?balls?(?: bowled)?|dots?',
@@ -254,6 +260,7 @@ export function parse(text:string,data:Index){
     delete q.minimums.balls
   }
   s=s.replace(/\bdot balls? bowled\b/g,'dots')
+  s=s.replace(/\b(?:conceded|allowed|gave away) (?:the )?(?:most )?(sixes|six|fours?|boundaries|6s|4s)\b/g,'$1 conceded')
   const priority=[...metrics].sort((a,b)=>Number(['average','balls'].includes(a))-Number(['average','balls'].includes(b)))
   const requested=priority.find(metric=>take(new RegExp('\\b(?:'+terms[metric]+')\\b')))
   q.metric=requested??fail('Choose a statistic from Rank by in the filters.')
@@ -292,7 +299,7 @@ export function parse(text:string,data:Index){
       condition(9,name)
       continue
     }
-    const bowler=bowling?fullCard(q)&&!match[1]||match[1]==='by'||q.metric==='dots'&&!match[1]||/\b(?:wickets?|wkts?)\b/i.test(text)&&!match[1]:!!match[1]&&match[1]!=='by'
+    const bowler=bowling?fullCard(q)&&!match[1]||match[1]==='by'||(q.metric==='dots'||q.metric.endsWith('Conceded'))&&!match[1]||/\b(?:wickets?|wkts?)\b/i.test(text)&&!match[1]:!!match[1]&&match[1]!=='by'
     const k=bowler?7:0
     if(!data.columns[k].includes(name))fail('Select the player from the batter or bowler filter.')
     condition(k,name)
@@ -350,10 +357,17 @@ function finish(rows:RecordRow[],q:Query,count:number){
   return {list:q.top?list.slice(0,q.top):list,count}
 }
 
+function addConceded(p:RecordRow,r:number[]){
+  p.foursConceded!+=r[11]
+  p.sixesConceded!+=r[12]
+  p.boundariesConceded!+=r[11]+r[12]
+}
+
 function scoreSearch(data:Index,q:Query){
   const role=roleOf(q.metric)
   const rows=new Map<string,RecordRow>()
   const matches=new Set<number>()
+  const spells=new Map<string,RecordRow>()
   const own=isBowling(q.metric)?2:1
   function accepts(k:number,v:string){
     const target=q.conditions[k]
@@ -370,6 +384,7 @@ function scoreSearch(data:Index,q:Query){
       const key=q.yearly?year+':'+name:name
       if(!rows.has(key))rows.set(key,blank(name,q.yearly?year:0))
       const p=rows.get(key)!
+      if(role==='Bowler')spells.set(mid+':'+inning+':'+player,p)
       p.teams.add(team);p.matches.add(mid);matches.add(mid)
       for(const [field,n] of Object.entries(stats)){
         if(!(field in fields))continue
@@ -381,6 +396,11 @@ function scoreSearch(data:Index,q:Query){
         p[k]=['partnership','teamHigh','high','bestWickets'].includes(k)?Math.max(p[k]!,n):p[k]!+n
       }
     }
+  }
+  // Join only qualifying spells when combining boundaries with scorecard metrics.
+  if(spells.size)for(const r of data.rows){
+    const p=spells.get(r[8]+':'+r[3]+':'+data.columns[7][r[7]])
+    if(p)addConceded(p,r)
   }
   for(const p of rows.values()){
     p.fast50=p.fast50||null
@@ -425,6 +445,7 @@ export function search(data:Index,q:Query){
     const p=totals.get(id)!
     p.teams.add(data.columns[team][r[team]])
     p.matches.add(r[8]);matches.add(r[8])
+    if(bowling)addConceded(p,r)
     p.dots+=r[14];p.dotsFaced+=r[14]
     if(!bowling){
       const innings=r[8]*10+r[3]
